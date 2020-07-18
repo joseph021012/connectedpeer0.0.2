@@ -1,6 +1,6 @@
 # ConnectedPeer
 
-> ConnectedPeer Apo
+> ConnectedPeer App
 
 ## Usage
 
