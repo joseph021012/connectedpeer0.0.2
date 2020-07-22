@@ -1,24 +1,33 @@
+import axios from 'axios';
+
 const baseAPI = '/api';
 
 const api = {
   getLoggedIn() {
     return new Promise((resolve, reject) => {
-      fetch(`${baseAPI}`)
-        .then(response => response.json())
-        .then(json => resolve(json))
+      axios.get(`${baseAPI}`)
+        .then(response => resolve(response.data))
         .catch(err => {
           reject(err);
         });
     });
   },
-  getDashboard() {
+  getUser() {
     return new Promise((resolve, reject) => {
-      fetch(`${baseAPI}/dashboard`)
-        .then(response => response.json())
-        .then(json => resolve(json))
+      axios.get(`${baseAPI}/user`)
+        .then(response => resolve(response.data))
         .catch(err => {
           reject(err);
         });
+    });
+  },
+  postUserUpdate(obj) {
+    return new Promise((resolve, reject) => {
+      axios.post(`${baseAPI}/update`, obj)
+      .then(response => resolve(response.data))
+      .catch(err => {
+        reject(err);
+      });
     });
   }
 };

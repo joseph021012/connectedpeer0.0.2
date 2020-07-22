@@ -1,30 +1,35 @@
 import React, { Component } from 'react';
+import M from 'materialize-css';
 
 class Sidebar extends Component {
-  render(){
-        if(this.props.dashboard_data.logged_in){
+    componentDidMount(){
+        M.AutoInit();
+    }
+
+    render(){
+        if(this.props.user_data.logged_in){
             return (
                 <div>
                     <li><div className="user-view">
                     <div className="background">
-                        <img src="cloudBackground.jpg" alt="user background"/>
+                        <img src="/cloudBackground.jpg" alt="user background"/>
                     </div>
-                    <a href="#user"><img className="circle" src={this.props.dashboard_data.img} alt="user"/></a>
-                    <a href="#name"><span className="white-text name">{this.props.dashboard_data.name}</span></a>
-                    <a href="#email"><span className="white-text email">{this.props.dashboard_data.email}</span></a>
-                    <a href="#settings"><i className="fas fa-cog fa-sm"/><span className="white-text"> Settings</span></a>
+                    <a href="#"><img className="circle" src={this.props.user_data.image} alt="user"/></a>
+                    <a href="#"><span className="white-text name">{this.props.user_data.displayName}</span></a>
+                    <a href="#"><span className="white-text email">{this.props.user_data.email}</span></a>
+                    <a href="/Home/update"><i className="fas fa-cog fa-sm"/><span className="white-text"> Settings</span></a>
                     </div></li>
-                    <li><a className="waves-effect" href="/dashboard">Dashboard</a></li>
-                    <li><a className="waves-effect" href="/#">Appointments</a></li>
+                    <li><a className="waves-effect" href="/Home">Dashboard</a></li>
+                    <li><a className="waves-effect" href="#Appointments">Appointments</a></li>
                     <li><a className="waves-effect" href="http://localhost:3001/auth/logout">Logout</a></li>
                     <li><div className="divider"></div></li>
-                    <li><a className="subheader">Contacts</a></li>
-                    <li><a className="waves-effect secondary-color-background" href="#!">John Doe</a></li>
-                    <li><a className="waves-effect secondary-color-background" href="#!">Jane Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="#!">James Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="#!">John Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="#!">Jane Doe</a></li>
-                    <li><a className="waves-effect secondary-color-background" href="#!">James Doe</a></li>
+                    <li><a className="subheader" href="/">Contacts</a></li>
+                    <li><a className="waves-effect secondary-color-background" href="/Home/12">John Doe</a></li>
+                    <li><a className="waves-effect secondary-color-background" href="/Home/13">Jane Doe</a></li>
+                    <li><a className="waves-effect tertiary-color-background" href="/Home/41">James Doe</a></li>
+                    <li><a className="waves-effect tertiary-color-background" href="/Home/21">John Doe</a></li>
+                    <li><a className="waves-effect tertiary-color-background" href="/Home/31">Jane Doe</a></li>
+                    <li><a className="waves-effect secondary-color-background" href="/Home/14">James Doe</a></li>
                 </div>
             );
         } else return (

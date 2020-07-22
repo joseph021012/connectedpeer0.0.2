@@ -1,24 +1,39 @@
 const express = require('express')
 const router = express.Router()
+const User = require('../models/User')
 
-// @desc    Dashboard
-// @route   GET /dashboard
-router.get('/dashboard', async (req, res) => {
+// @desc    User
+// @route   GET /User
+router.get('/user', async (req, res) => {
   try {
     var logged_in = req.isAuthenticated()
-    var hours = req.user.hours
-    var goal = 10 ** Math.ceil(Math.log10(hours))
-    var dashboard_data = {
+    var user_data = {
       logged_in: logged_in,
-      name: req.user.displayName,
+      displayName: req.user.displayName,
+      firstName: req.user.firstName,
+      lastName: req.user.lastName,
       email: req.user.email,
-      img: req.user.image,
-      hours: hours,
-      percent: hours/goal*100,
-      goal: goal
+      image: req.user.image,
+      hours: req.user.hours,
+      contacts: req.user.contacts
     }
-    dashboard_data
-    res.json(dashboard_data)
+    user_data
+    res.json(user_data)
+  } catch (err) {
+    console.error(err)
+    res.status(500).send(err);
+  }
+})
+
+router.post('/update', async (req, res) => {
+  try{
+    req.user.displayName = req.body.displayName;
+    req.user.firstName = req.body.firstName;
+    req.user.lastName = req.body.lastName;
+    req.user.image = req.body.image;
+    req.user.hours = req.body.hours;
+    req.user.contacts = req.body.contacts;
+    req.user.save()
   } catch (err) {
     console.error(err)
     res.status(500).send(err);
