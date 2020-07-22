@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Switch, Route } from "react-router-dom";
+import { Redirect, Route } from "react-router-dom";
 
 import "../App.css";
 
@@ -8,7 +8,6 @@ import api from '../api';
 import Navbar from "./layout/Navbar"
 import Dashboard from './layout/Dashboard';
 import UpdateUser from './layout/UpdateUser';
-import { Redirect } from "react-router-dom";
 
 class Home extends Component {
   constructor() {
@@ -16,17 +15,20 @@ class Home extends Component {
 
     this.state = {
       waiting: true,
+      logged_in: true,
       user_data: []
     };
   }
 
-  componentDidMount() {
+  async componentDidMount() {
+    await api.getLoggedIn().then(json => this.setState({logged_in: json}));
     api.getUser().then(json => this.setState({user_data: json})).then(this.setState({waiting: false}));
   }
 
   render() {
     if (this.state.waiting) return null;
     else {
+      if (!this.state.logged_in) return <Redirect to={{pathname: "/"}}/>
       return (
         <div>
           <Navbar

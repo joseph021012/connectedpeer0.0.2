@@ -26,11 +26,22 @@ const UserSchema = new mongoose.Schema({
   },
   hours: {
     type: Number,
-    default: 0.0,
+    default: 0,
+  },
+  grade: {
+    type: Number,
+    default: 0,
   },
   contacts: {
     type: Array,
     default: [],
+  },
+  subjects:{
+    type: Array,
+    default:[],
+  },
+  bio:{
+    type: String
   },
   createdAt: {
     type: Date,

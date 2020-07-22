@@ -4,6 +4,15 @@ const User = require('../models/User')
 
 // @desc    User
 // @route   GET /User
+router.get('/', async (req, res) => {
+  try {
+    res.json(req.isAuthenticated())
+  } catch (err) {
+    console.error(err)
+    res.status(500).send(err);
+  }
+})
+
 router.get('/user', async (req, res) => {
   try {
     var logged_in = req.isAuthenticated()
