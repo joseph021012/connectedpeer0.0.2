@@ -4,7 +4,6 @@ import { BrowserRouter } from "react-router-dom";
 
 import App from "./App";
 import registerServiceWorker from "./registerServiceWorker";
-import 'materialize-css/dist/css/materialize.min.css';
 
 ReactDOM.render(
     <BrowserRouter>

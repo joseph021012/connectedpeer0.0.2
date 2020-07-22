@@ -14,9 +14,9 @@ class Sidebar extends Component {
                     <div className="background">
                         <img src="/cloudBackground.jpg" alt="user background"/>
                     </div>
-                    <a href="#"><img className="circle" src={this.props.user_data.image} alt="user"/></a>
-                    <a href="#"><span className="white-text name">{this.props.user_data.displayName}</span></a>
-                    <a href="#"><span className="white-text email">{this.props.user_data.email}</span></a>
+                    <a href="#Bio"><img className="circle" src={this.props.user_data.image} alt="user"/></a>
+                    <a href="/Home/update"><span className="white-text name">{this.props.user_data.displayName}</span></a>
+                    <a href="/Home/update"><span className="white-text email">{this.props.user_data.email}</span></a>
                     <a href="/Home/update"><i className="fas fa-cog fa-sm"/><span className="white-text"> Settings</span></a>
                     </div></li>
                     <li><a className="waves-effect" href="/Home">Dashboard</a></li>

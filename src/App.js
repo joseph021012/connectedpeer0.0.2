@@ -1,5 +1,6 @@
 import React, { Component } from "react";
 import "./App.css";
+import 'materialize-css/dist/css/materialize.min.css';
 
 import { Switch, Route } from 'react-router-dom';
 
