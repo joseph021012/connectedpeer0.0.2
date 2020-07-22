@@ -21,32 +21,29 @@ class Home extends Component {
   }
 
   async componentDidMount() {
-    await api.getLoggedIn().then(json => this.setState({logged_in: json}));
-    api.getUser().then(json => this.setState({user_data: json})).then(this.setState({waiting: false}));
+    api.getLoggedIn().then(json => this.setState({logged_in: json}));
+    api.getUser().then(json => this.setState({user_data: json}));
   }
 
   render() {
-    if (this.state.waiting) return null;
-    else {
-      if (!this.state.logged_in) return <Redirect to={{pathname: "/"}}/>
-      return (
-        <div>
-          <Navbar
-              user_data={this.state.user_data}
+    if (!this.state.logged_in) return <Redirect to={{pathname: "/"}}/>
+    return (
+      <div>
+        <Navbar
+            user_data={this.state.user_data}
+        />
+        <Route exact path="/Home" render={() =>(
+          <Dashboard
+            user_data={this.state.user_data}
           />
-          <Route exact path="/Home" render={() =>(
-            <Dashboard
-              user_data={this.state.user_data}
-            />
-          )} />
-          <Route path="/Home/update" render={() =>(
-            <UpdateUser
-              user_data={this.state.user_data}
-            />
-          )}/>
-        </div>
-      );
-    }
+        )} />
+        <Route path="/Home/update" render={() =>(
+          <UpdateUser
+            user_data={this.state.user_data}
+          />
+        )}/>
+      </div>
+    );
   }
 }
 
