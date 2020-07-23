@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import Snackbar from '@material-ui/core/Snackbar';
 import MuiAlert from '@material-ui/lab/Alert';
 
-import api from '../../api';
+import api from '../api';
 
 class UpdateUser extends Component {
     constructor(props) {
@@ -106,7 +106,7 @@ class UpdateUser extends Component {
                 </div>
                 <Snackbar open={this.state.open} autoHideDuration={6000} onClose={this.handleClose}>
                     <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="success">
-                        Your user information has been successfully changed
+                        Your user info has been successfully changed
                     </MuiAlert>
                 </Snackbar>
             </div>

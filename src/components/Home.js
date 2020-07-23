@@ -6,15 +6,14 @@ import "../App.css";
 import api from '../api';
 
 import Navbar from "./layout/Navbar"
-import Dashboard from './layout/Dashboard';
-import UpdateUser from './layout/UpdateUser';
+import Dashboard from './Dashboard';
+import UpdateUser from './UpdateUser';
 
 class Home extends Component {
   constructor() {
     super();
 
     this.state = {
-      waiting: true,
       logged_in: true,
       user_data: []
     };
