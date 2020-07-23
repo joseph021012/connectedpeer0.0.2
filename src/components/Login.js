@@ -16,7 +16,7 @@ class Login extends Component {
   }
 
   render(){
-    if (this.state.logged_in) return <Redirect to={{pathname: "/Home"}}/>
+    if (this.state.logged_in) return <Redirect to={{pathname: "/home"}}/>
     return (
       <div>
         <nav className="primary-color-background">

@@ -1,6 +1,11 @@
 p {
     margin: 10px 0 !important;
   }
+
+  .ex1 .center {
+    display: grid;
+    place-items: center;
+  }
   
   .login-container {
     width: 400px;

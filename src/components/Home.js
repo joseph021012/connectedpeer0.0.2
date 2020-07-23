@@ -15,7 +15,7 @@ class Home extends Component {
 
     this.state = {
       logged_in: true,
-      user_data: []
+      user_data: {}
     };
   }
 
@@ -31,12 +31,12 @@ class Home extends Component {
         <Navbar
             user_data={this.state.user_data}
         />
-        <Route exact path="/Home" render={() =>(
+        <Route exact path="/home" render={() =>(
           <Dashboard
             user_data={this.state.user_data}
           />
         )} />
-        <Route path="/Home/update" render={() =>(
+        <Route path="/home/update" render={() =>(
           <UpdateUser
             user_data={this.state.user_data}
           />

@@ -23,7 +23,7 @@ const api = {
   },
   postUserUpdate(obj) {
     return new Promise((resolve, reject) => {
-      axios.post(`${baseAPI}/update`, obj)
+      axios.post(`${baseAPI}/updateUser`, obj)
       .then(response => resolve(response.data))
       .catch(err => {
         reject(err);

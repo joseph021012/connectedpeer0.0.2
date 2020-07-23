@@ -11,6 +11,7 @@ class UpdateUser extends Component {
         this.onChangeDisplayName = this.onChangeDisplayName.bind(this);
         this.onChangeFirstName = this.onChangeFirstName.bind(this);
         this.onChangeLastName = this.onChangeLastName.bind(this);
+        this.onChangeGrade = this.onChangeGrade.bind(this);
         this.handleClose = this.handleClose.bind(this);
         
         this.onSubmit = this.onSubmit.bind(this);
@@ -21,10 +22,11 @@ class UpdateUser extends Component {
             lastName: null,
             image: null,
             hours: null,
+            grade: 0,
             contacts: [null],
-            open: false
+            openSuccess: false,
+            openErr: false
         }
-        console.log(this.state)
     }
 
     onChangeDisplayName(e) {
@@ -45,30 +47,44 @@ class UpdateUser extends Component {
         });
     }
 
+    onChangeGrade(e) {
+        this.setState({
+            grade: e.target.value
+        });
+    }
+
     onSubmit(e) {
         e.preventDefault();
 
         console.log(this.props.user_data)
 
         const updatedUser = {
-            displayName: this.state.displayName || this.props.user_data.displayName,
-            firstName: this.state.firstName || this.props.user_data.firstName,
-            lastName: this.state.lastName || this.props.user_data.lastName,
+            displayName: this.state.displayName,
+            grade: this.state.grade,
+            firstName: this.state.firstName,
+            lastName: this.state.lastName,
             image: this.props.user_data.image,
             hours: this.props.user_data.hours,
             contacts: this.props.user_data.contacts
         }
 
-        api.postUserUpdate(updatedUser);
-        this.setState({
-            open: true
-        });
+        if(this.state.grade === 0 && this.props.user_data.grade === 0){
+            this.setState({
+                openErr: true
+            });
+        } else {
+            api.postUserUpdate(updatedUser);
+            this.setState({
+                openSuccess: true
+            });
+        }
     }
 
     handleClose(event, reason) {
         if (reason === 'clickaway') return;
         this.setState({
-            open: false
+            openSuccess: false,
+            openErr: false
         });
     };
 
@@ -79,9 +95,22 @@ class UpdateUser extends Component {
                     <div className="row">
                         <form className="col s12" onSubmit={this.onSubmit} id="UserUpdateForm">
                             <div className="row">
-                                <div className="input-field col s12">
+                                <div className="input-field col s6">
                                 <input id="name" type="text" className="validate" onChange={this.onChangeDisplayName}/>
                                 <label for="name">Display Name</label>
+                                </div>
+                                <div class="input-field col s6">
+                                    <select id="grade" onChange={this.onChangeGrade} value={this.state.grade}>
+                                        <option value="0" disabled selected>Select your grade</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                        <option value="12">12</option>
+                                        <option value="13">College and above</option>
+                                    </select>
+                                    <label>Grade</label>
                                 </div>
                             </div>
                             <div className="row">
@@ -104,7 +133,12 @@ class UpdateUser extends Component {
                         </form>
                     </div>
                 </div>
-                <Snackbar open={this.state.open} autoHideDuration={6000} onClose={this.handleClose}>
+                <Snackbar open={this.state.openErr} autoHideDuration={6000} onClose={this.handleClose}>
+                    <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="error">
+                        Please input your grade
+                    </MuiAlert>
+                </Snackbar>
+                <Snackbar open={this.state.openSuccess} autoHideDuration={6000} onClose={this.handleClose}>
                     <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="success">
                         Your user info has been successfully changed
                     </MuiAlert>

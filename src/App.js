@@ -14,7 +14,7 @@ class App extends Component {
     return (
       <Switch>
         <Route exact path="/" component={Login} />
-        <Route path="/Home" component={Home} />
+        <Route path="/home" component={Home} />
         <Route path="/:id" component={Error404} />
       </Switch>
     );
