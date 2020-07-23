@@ -1,5 +1,7 @@
 import React, {Component} from 'react';
-import { Redirect } from "react-router-dom";
+import Snackbar from '@material-ui/core/Snackbar';
+import MuiAlert from '@material-ui/lab/Alert';
+
 import api from '../../api';
 
 class UpdateUser extends Component {
@@ -9,6 +11,7 @@ class UpdateUser extends Component {
         this.onChangeDisplayName = this.onChangeDisplayName.bind(this);
         this.onChangeFirstName = this.onChangeFirstName.bind(this);
         this.onChangeLastName = this.onChangeLastName.bind(this);
+        this.handleClose = this.handleClose.bind(this);
         
         this.onSubmit = this.onSubmit.bind(this);
 
@@ -18,7 +21,8 @@ class UpdateUser extends Component {
             lastName: null,
             image: null,
             hours: null,
-            contacts: [null]
+            contacts: [null],
+            open: false
         }
         console.log(this.state)
     }
@@ -56,7 +60,17 @@ class UpdateUser extends Component {
         }
 
         api.postUserUpdate(updatedUser);
+        this.setState({
+            open: true
+        });
     }
+
+    handleClose(event, reason) {
+        if (reason === 'clickaway') return;
+        this.setState({
+            open: false
+        });
+    };
 
     render() {
         return (
@@ -90,6 +104,11 @@ class UpdateUser extends Component {
                         </form>
                     </div>
                 </div>
+                <Snackbar open={this.state.open} autoHideDuration={6000} onClose={this.handleClose}>
+                    <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="success">
+                        Your user information has been successfully changed
+                    </MuiAlert>
+                </Snackbar>
             </div>
         )
     }
