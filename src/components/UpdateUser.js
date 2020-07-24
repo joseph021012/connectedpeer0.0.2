@@ -31,32 +31,38 @@ class UpdateUser extends Component {
 
     onChangeDisplayName(e) {
         this.setState({
-            displayName: e.target.value
+            displayName: e.target.value,
+            openSuccess: false,
+            openErr: false
         });
     }
 
     onChangeFirstName(e) {
         this.setState({
-            firstName: e.target.value
+            firstName: e.target.value,
+            openSuccess: false,
+            openErr: false
         });
     }
 
     onChangeLastName(e) {
         this.setState({
-            lastName: e.target.value
+            lastName: e.target.value,
+            openSuccess: false,
+            openErr: false
         });
     }
 
     onChangeGrade(e) {
         this.setState({
-            grade: e.target.value
+            grade: e.target.value,
+            openSuccess: false,
+            openErr: false
         });
     }
 
     onSubmit(e) {
         e.preventDefault();
-
-        console.log(this.props.user_data)
 
         const updatedUser = {
             displayName: this.state.displayName,
@@ -72,6 +78,12 @@ class UpdateUser extends Component {
             this.setState({
                 openErr: true
             });
+        } else if (this.props.user_data.grade === 0) {
+            api.postUserUpdate(updatedUser);
+            this.setState({
+                openSuccess: true
+            });
+            window.location.href = "/";
         } else {
             api.postUserUpdate(updatedUser);
             this.setState({
@@ -93,11 +105,11 @@ class UpdateUser extends Component {
             <div className="row">
                 <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
                     <div className="row">
-                        <form className="col s12" onSubmit={this.onSubmit} id="UserUpdateForm">
+                        <form className="col s12" onSubmit={this.onSubmit} id="User_Update_Form">
                             <div className="row">
                                 <div className="input-field col s6">
-                                <input id="name" type="text" className="validate" onChange={this.onChangeDisplayName}/>
-                                <label for="name">Display Name</label>
+                                    <input id="name" type="text" className="validate" onChange={this.onChangeDisplayName}/>
+                                    <label for="name">Display Name</label>
                                 </div>
                                 <div class="input-field col s6">
                                     <select id="grade" onChange={this.onChangeGrade} value={this.state.grade}>
@@ -115,18 +127,18 @@ class UpdateUser extends Component {
                             </div>
                             <div className="row">
                                 <div className="input-field col s6">
-                                <input id="first_name" type="text" className="validate" onChange={this.onChangeFirstName}/>
-                                <label for="first_name">First Name</label>
+                                    <input id="first_name" type="text" className="validate" onChange={this.onChangeFirstName}/>
+                                    <label for="first_name">First Name</label>
                                 </div>
                                 <div className="input-field col s6">
-                                <input id="last_name" type="text" className="validate" onChange={this.onChangeLastName}/>
-                                <label for="last_name">Last Name</label>
+                                    <input id="last_name" type="text" className="validate" onChange={this.onChangeLastName}/>
+                                    <label for="last_name">Last Name</label>
                                 </div>
                             </div>
                             <div className="row">
                                 <div className="input-field col s12">
-                                <input placeholder="" disabled value={this.props.user_data.email} id="email" type="email" className="validate"/>
-                                <label for="email">Email</label>
+                                    <input placeholder="" disabled value={this.props.user_data.email} id="email" type="email" className="validate"/>
+                                    <label for="email">Email</label>
                                 </div>
                             </div>
                             <input type="submit" value="Update User Info" className="waves-effect waves-light btn tertiary-color-background"/>

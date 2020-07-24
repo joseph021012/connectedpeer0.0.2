@@ -14,22 +14,23 @@ class Sidebar extends Component {
                     <div className="background">
                         <img src="/cloudBackground.jpg" alt="user background"/>
                     </div>
-                    <a href="#ImageEdit"><img className="circle" src={this.props.user_data.image} alt="user"/></a>
-                    <a href="/home/update"><span className="white-text name">{this.props.user_data.displayName}</span></a>
-                    <a href="/home/update"><span className="white-text email">{this.props.user_data.email}</span></a>
-                    <a href="/home/update"><i className="fas fa-cog fa-sm"/><span className="white-text"> Settings</span></a>
+                    <a href={"/user/"+this.props.user_data._id}><img className="circle" src={this.props.user_data.image} alt="user"/></a>
+                    <a href={"/user/"+this.props.user_data._id}><span className="white-text name">{this.props.user_data.displayName}</span></a>
+                    <a href={"/user/"+this.props.user_data._id}><span className="white-text email">{this.props.user_data.email}</span></a>
+                    <a href="/update"><i className="fas fa-cog fa-sm"/><span className="white-text"> User Settings</span></a>
                     </div></li>
-                    <li><a className="waves-effect" href="/home">Dashboard</a></li>
-                    <li><a className="waves-effect" href="#Appointments">Appointments</a></li>
+                    <li><a className="waves-effect" href="/">Dashboard</a></li>
+                    <li><a className="waves-effect" href="/appointments">Appointments</a></li>
+                    <li><a className="waves-effect" href="/tutor">Volunteer as Tutor</a></li>
                     <li><a className="waves-effect" href="http://localhost:3001/auth/logout">Logout</a></li>
                     <li><div className="divider"></div></li>
                     <li><a className="subheader" href="#!">Contacts</a></li>
-                    <li><a className="waves-effect secondary-color-background" href="/home/12">John Doe</a></li>
-                    <li><a className="waves-effect secondary-color-background" href="/home/13">Jane Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="/home/41">James Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="/home/21">John Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="/home/31">Jane Doe</a></li>
-                    <li><a className="waves-effect secondary-color-background" href="/home/14">James Doe</a></li>
+                    <li><a className="waves-effect secondary-color-background" href="/12">John Doe</a></li>
+                    <li><a className="waves-effect secondary-color-background" href="/13">Jane Doe</a></li>
+                    <li><a className="waves-effect tertiary-color-background" href="/41">James Doe</a></li>
+                    <li><a className="waves-effect tertiary-color-background" href="/21">John Doe</a></li>
+                    <li><a className="waves-effect tertiary-color-background" href="/31">Jane Doe</a></li>
+                    <li><a className="waves-effect secondary-color-background" href="/14">James Doe</a></li>
                     <li><div className="divider"></div></li>
                     <li><a className="subheader" href="https://connectedpeertutoring.org/">© 2020 CPT</a></li>
                     <li><a className="waves-effect" href="https://connectedpeertutoring.org/about">About Us</a></li>

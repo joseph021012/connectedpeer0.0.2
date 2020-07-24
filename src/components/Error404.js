@@ -4,11 +4,6 @@ class Error404 extends Component {
   render(){
     return (
       <div>
-        <nav className="primary-color-background">
-          <div className="nav-wrapper container">
-            <a href="/" className="brand-logo center">ConnectedPeer</a>
-          </div>
-        </nav>
         <div class="row section">
           <div class="col s12 m6 offset-m3 l4 offset-l4 z-depth-6">
             <div class="card">

@@ -21,9 +21,27 @@ const api = {
         });
     });
   },
+  getUserWithId(userId) {
+    return new Promise((resolve, reject) => {
+      axios.get(`${baseAPI}/user/${userId}`)
+        .then(response => resolve(response.data))
+        .catch(err => {
+          reject(err);
+        });
+    });
+  },
   postUserUpdate(obj) {
     return new Promise((resolve, reject) => {
       axios.post(`${baseAPI}/updateUser`, obj)
+      .then(response => resolve(response.data))
+      .catch(err => {
+        reject(err);
+      });
+    });
+  },
+  postTutorPost(obj) {
+    return new Promise((resolve, reject) => {
+      axios.post(`${baseAPI}/tutorPost`, obj)
       .then(response => resolve(response.data))
       .catch(err => {
         reject(err);

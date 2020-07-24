@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 
 const TutorPostSchema = new mongoose.Schema({
-  googleId: {
+  userId: {
     type: String,
     required: true,
   },

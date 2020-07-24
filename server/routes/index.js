@@ -1,9 +1,9 @@
 const express = require('express')
 const router = express.Router()
 const User = require('../models/User')
+const TutorPost = require('../models/TutorPost')
 
-// @desc    User
-// @route   GET /User
+// returns logged_in boolean
 router.get('/', async (req, res) => {
   try {
     res.json(req.isAuthenticated())
@@ -11,14 +11,16 @@ router.get('/', async (req, res) => {
     console.error(err)
     res.status(500).send(err);
   }
-})
+});
 
+// returns user data
 router.get('/user', async (req, res) => {
   try {
     var logged_in = req.isAuthenticated()
     if(logged_in){
       var user_data = {
         logged_in: logged_in,
+        _id: req.user._id,
         email: req.user.email,
         displayName: req.user.displayName,
         firstName: req.user.firstName,
@@ -26,7 +28,9 @@ router.get('/user', async (req, res) => {
         image: req.user.image,
         hours: req.user.hours,
         grade: req.user.grade,
-        contacts: req.user.contacts
+        contacts: req.user.contacts,
+        subjects: req.user.subjects,
+        bio: req.user.bio,
       }
       res.json(user_data)
     } else res.json({})
@@ -34,8 +38,39 @@ router.get('/user', async (req, res) => {
     console.error(err)
     res.status(500).send(err);
   }
-})
+});
 
+// returns some users data
+router.get('/user/:id', async (req, res) => {
+  try {
+    let id = req.params.id;
+    User.findById(id, (err, user) => {
+      if (err) {
+        res.json({user_dne: true});
+      } else {
+        var user_data = {
+          _id: user._id,
+          email: user.email,
+          displayName: user.displayName,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          image: user.image,
+          hours: user.hours,
+          grade: user.grade,
+          contacts: user.contacts,
+          subjects: user.subjects,
+          bio: user.bio,
+        }
+        res.json(user_data)
+      }
+    });
+  } catch (err) {
+    console.error(err)
+    res.status(500).send(err);
+  }
+});
+
+// updates user data
 router.post('/updateUser', async (req, res) => {
   try{
     req.user.displayName = req.body.displayName || req.user.displayName;
@@ -47,11 +82,72 @@ router.post('/updateUser', async (req, res) => {
     req.user.contacts = req.body.contacts || req.user.contacts;
     req.user.subjects = req.body.subjects || req.user.subjects;
     req.user.bio = req.body.bio || req.user.bio;
-    req.user.save()
+    req.user.save();
+  } catch (err) {
+    console.error(err);
+    res.status(500).send(err);
+  }
+});
+
+// creates new tutor post
+router.post('/tutorPost', async (req, res) => {
+  try{
+    req.user.subjects = req.body.subjects.sort((a,b) => {return SubjectList.indexOf(a)-SubjectList.indexOf(b)}) || req.user.subjects;
+    req.user.bio = req.body.bio || req.user.bio;
+    req.user.save();
+
+    const newTutorPost = {
+      userId: req.user._id,
+      availableStart: req.body.availableStart,
+      availableEnd: req.body.availableEnd
+    }
+
+    tutorPost = new TutorPost(newTutorPost);
+    tutorPost.save();
   } catch (err) {
     console.error(err)
     res.status(500).send(err);
   }
-})
+});
+
+const SubjectList = [
+  "Math",
+  "Algebra",
+  "Algebra 2",
+  "Geometry",
+  "Precalculus",
+  "AP Statistics",
+  "Calulus",
+  "AP Calulus AB",
+  "AP Calulus BC",
+  "AP Economics Micro",
+  "AP Economics Macro",
+  "Biology",
+  "AP Biology",
+  "AP Enviromental Science",
+  "Chemistry",
+  "AP Chemistry",
+  "Physics",
+  "AP Physics 1",
+  "AP Physics 2",
+  "AP Physics C",
+  "English",
+  "AP English Lang",
+  "AP English Lit",
+  "AP Psychology",
+  "History",
+  "AP Human Geography",
+  "AP US History",
+  "AP European History",
+  "AP World History",
+  "Spanish",
+  "AP Spanish",
+  "Chinese",
+  "AP Chinese",
+  "French",
+  "AP French",
+  "AP Computer Science P",
+  "AP Computer Science A",
+]
 
 module.exports = router

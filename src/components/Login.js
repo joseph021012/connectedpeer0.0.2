@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Redirect } from "react-router-dom";
+import { Redirect, Route } from "react-router-dom";
 import api from '../api';
 
 class Login extends Component {
@@ -16,7 +16,7 @@ class Login extends Component {
   }
 
   render(){
-    if (this.state.logged_in) return <Redirect to={{pathname: "/home"}}/>
+    if (this.state.logged_in) return <Redirect to={{pathname: "/"}}/>
     return (
       <div>
         <nav className="primary-color-background">

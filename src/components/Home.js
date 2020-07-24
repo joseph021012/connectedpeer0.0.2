@@ -8,6 +8,9 @@ import api from '../api';
 import Navbar from "./layout/Navbar"
 import Dashboard from './Dashboard';
 import UpdateUser from './UpdateUser';
+import PostTutor from './PostTutor';
+import UserInfoWithRouter from './UserInfo';
+import Error404 from './Error404';
 
 class Home extends Component {
   constructor() {
@@ -15,7 +18,8 @@ class Home extends Component {
 
     this.state = {
       logged_in: true,
-      user_data: {}
+      user_data: {},
+      userId: null,
     };
   }
 
@@ -25,19 +29,29 @@ class Home extends Component {
   }
 
   render() {
-    if (!this.state.logged_in) return <Redirect to={{pathname: "/"}}/>
+    if (!this.state.logged_in) return <Redirect to={{pathname: "/login"}}/>
     return (
       <div>
         <Navbar
             user_data={this.state.user_data}
         />
-        <Route exact path="/home" render={() =>(
+        <Route exact path="/" render={() =>(
           <Dashboard
             user_data={this.state.user_data}
           />
         )} />
-        <Route path="/home/update" render={() =>(
+        <Route path="/update" render={() =>(
           <UpdateUser
+            user_data={this.state.user_data}
+          />
+        )}/>
+        <Route path="/tutor" render={() =>(
+          <PostTutor
+            user_data={this.state.user_data}
+          />
+        )}/>
+        <Route path="/user/:userId" render = {() =>(
+          <UserInfoWithRouter
             user_data={this.state.user_data}
           />
         )}/>

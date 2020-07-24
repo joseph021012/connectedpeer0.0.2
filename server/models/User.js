@@ -23,6 +23,7 @@ const UserSchema = new mongoose.Schema({
   },
   image: {
     type: String,
+    required: true,
   },
   hours: {
     type: Number,
@@ -41,7 +42,8 @@ const UserSchema = new mongoose.Schema({
     default:[],
   },
   bio:{
-    type: String
+    type: String,
+    default: '',
   },
   createdAt: {
     type: Date,
