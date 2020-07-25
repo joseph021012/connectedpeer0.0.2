@@ -79,28 +79,31 @@ class PostTutor extends Component {
 
         var aStart = this.state.availableStart.clone();
         var aEnd = this.state.availableEnd.clone();
-        aEnd = aStart.clone().startOf('day').hour(aEnd.hour()).minute(aEnd.minute());
+        aEnd = aStart.clone().startOf('day').hour(aEnd.hour()).minute(aEnd.minute()).utc().valueOf();
+        aStart = aStart.utc().valueOf();
 
-        const newTutorPost = {
-            availableStart: aStart.clone().utc().valueOf(),
-            availableEnd: aEnd.clone().utc().valueOf(),
-            subjects: this.state.subjects,
-            bio: this.state.bio,
-        }
-
-        if (aStart.add(1,'h').utc().valueOf() > aEnd.utc().valueOf()) {
+        if (aStart + 3600000 > aEnd) {
             this.setState({
                 openErrTime: true
             });
-        } else if (newTutorPost.subjects.length === 0 && this.props.user_data.subjects.length === 0) {
+        } else if (this.state.subjects.length === 0 && this.props.user_data.subjects.length === 0) {
             this.setState({
                 openErrSubject: true
             });
-        } else if (newTutorPost.bio.length === 0 && this.props.user_data.bio.length === 0) {
+        } else if (this.state.bio.length === 0 && this.props.user_data.bio.length === 0) {
             this.setState({
                 openErrBio: true
             });
         } else {
+            var tutorAvailability = this.props.user_data.tutorAvailability;
+            for(var i = Math.ceil(aStart/1800000); i < Math.floor(aEnd/1800000); i++){
+                if (tutorAvailability.indexOf(i*1800000) < 0) tutorAvailability.push(i*1800000);
+            }
+            const newTutorPost = {
+                subjects: this.state.subjects,
+                bio: this.state.bio,
+                tutorAvailability: tutorAvailability,
+            }
             api.postTutorPost(newTutorPost);
             this.setState({
                 openSuccess: true
@@ -109,6 +112,23 @@ class PostTutor extends Component {
     }
 
     render() {
+        if (!this.props.user_data._id){
+            return(
+                <div className="center">
+                    <div className="preloader-wrapper big active">
+                        <div className="spinner-layer spinner-blue-only">
+                        <div className="circle-clipper left">
+                            <div className="circle"></div>
+                        </div><div className="gap-patch">
+                            <div className="circle"></div>
+                        </div><div className="circle-clipper right">
+                            <div className="circle"></div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            )
+        }
         return (
             <div className="row">
                 <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
@@ -165,12 +185,13 @@ class PostTutor extends Component {
                                         options={SubjectList}
                                         getOptionLabel={(option) => option}
                                         filterSelectedOptions
+                                        defaultValue={this.props.user_data.subjects}
                                         onChange={this.onChangeSubjects}
                                         renderInput={(params) => (
                                         <TextField
                                             {...params}
                                             label="Subjects"
-                                            helperText={(this.props.user_data.subjects)?"Leave blank to use your current subject list:"+this.props.user_data.subjects.map((v)=>{return " "+v}):"List the subjects you can be a tutor in"}
+                                            helperText="List the subjects you can be a tutor in"
                                         />
                                         )}
                                     />
@@ -178,16 +199,17 @@ class PostTutor extends Component {
                             </div>
                             <div className="row">
                                 <div className="input-field col s12">
-                                <TextField
-                                    margin="normal"
-                                    id="standard-multiline-static"
-                                    multiline
-                                    fullWidth
-                                    placeholder="Ex: I'm a junior in University High School. I have been a peer tutor for 3 months. I have recieved a 5 on AP Biology and AP Calculus AB and can tutor in those subjects."
-                                    label="Bio:"
-                                    helperText={(this.props.user_data.bio)?"Leave blank to use your current bio: "+this.props.user_data.bio:"Provide information about you for the peer students"}
-                                    onChange={this.onChangeBio}
-                                />
+                                    <TextField
+                                        margin="normal"
+                                        id="standard-multiline-static"
+                                        multiline
+                                        fullWidth
+                                        placeholder="Ex: I'm a junior in University High School. I have been a peer tutor for 3 months. I have recieved a 5 on AP Biology and AP Calculus AB and can tutor in those subjects."
+                                        label="Bio:"
+                                        defaultValue={this.props.user_data.bio}
+                                        helperText="Provide information about you for the peer students"
+                                        onChange={this.onChangeBio}
+                                    />
                                 </div>
                             </div>
                             <input type="submit" value="Post" className="waves-effect waves-light btn tertiary-color-background"/>

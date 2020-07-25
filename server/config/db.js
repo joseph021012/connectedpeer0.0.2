@@ -3,9 +3,12 @@ const mongoose = require('mongoose')
 const connectDB = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGO_URI, {
+      readPreference: "secondaryPreferred",
       useNewUrlParser: true,
       useUnifiedTopology: true,
-      useFindAndModify: false
+      useFindAndModify: false,
+      useCreateIndex: true,
+      useUnifiedTopology: true,
     })
 
     console.log(`MongoDB Connected: ${conn.connection.host}`)

@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import M from 'materialize-css';
+import { Avatar } from '@material-ui/core';
 
 class Sidebar extends Component {
     componentDidMount(){
@@ -17,7 +18,7 @@ class Sidebar extends Component {
                     <a href={"/user/"+this.props.user_data._id}><img className="circle" src={this.props.user_data.image} alt="user"/></a>
                     <a href={"/user/"+this.props.user_data._id}><span className="white-text name">{this.props.user_data.displayName}</span></a>
                     <a href={"/user/"+this.props.user_data._id}><span className="white-text email">{this.props.user_data.email}</span></a>
-                    <a href="/update"><i className="fas fa-cog fa-sm"/><span className="white-text"> User Settings</span></a>
+                    <a href="/user/update"><span className="white-text"><i className="fas fa-user-circle fa-small"/> Edit User Info</span></a>
                     </div></li>
                     <li><a className="waves-effect" href="/">Dashboard</a></li>
                     <li><a className="waves-effect" href="/appointments">Appointments</a></li>
@@ -25,11 +26,8 @@ class Sidebar extends Component {
                     <li><a className="waves-effect" href="http://localhost:3001/auth/logout">Logout</a></li>
                     <li><div className="divider"></div></li>
                     <li><a className="subheader" href="#!">Contacts</a></li>
-                    <li><a className="waves-effect secondary-color-background" href="/12">John Doe</a></li>
+                    <li><a className="waves-effect secondary-color-background" href="/12"><div className="row center"><div className="col s2"><Avatar variant="square" className="avatar-helper" src={this.props.user_data.image} alt="user"/></div><div className="col s6"> John Doe</div></div></a></li>
                     <li><a className="waves-effect secondary-color-background" href="/13">Jane Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="/41">James Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="/21">John Doe</a></li>
-                    <li><a className="waves-effect tertiary-color-background" href="/31">Jane Doe</a></li>
                     <li><a className="waves-effect secondary-color-background" href="/14">James Doe</a></li>
                     <li><div className="divider"></div></li>
                     <li><a className="subheader" href="https://connectedpeertutoring.org/">© 2020 CPT</a></li>

@@ -45,6 +45,10 @@ const UserSchema = new mongoose.Schema({
     type: String,
     default: '',
   },
+  tutorAvailability:{
+    type: Array,
+    default: [],
+  },
   createdAt: {
     type: Date,
     default: Date.now,

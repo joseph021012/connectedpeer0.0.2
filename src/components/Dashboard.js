@@ -2,7 +2,24 @@ import React, { Component } from 'react';
 
 class Dashboard extends Component {
     render(){
-        if (this.props.user_data.grade === 0) window.location.href = "/update";
+        if (!this.props.user_data._id){
+            return(
+                <div className="center">
+                    <div className="preloader-wrapper big active">
+                        <div className="spinner-layer spinner-blue-only">
+                        <div className="circle-clipper left">
+                            <div className="circle"></div>
+                        </div><div className="gap-patch">
+                            <div className="circle"></div>
+                        </div><div className="circle-clipper right">
+                            <div className="circle"></div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            )
+        }
+        if (this.props.user_data.grade === 0) window.location.href = "/user/update";
         var goal = 10 ** Math.ceil(Math.log10(this.props.user_data.hours+1))
         return (
             <div className="row">

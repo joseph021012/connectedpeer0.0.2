@@ -1,4 +1,7 @@
 import React, {Component} from 'react';
+import moment from 'moment';
+import TextField from '@material-ui/core/TextField';
+import Autocomplete from '@material-ui/lab/Autocomplete';
 import Snackbar from '@material-ui/core/Snackbar';
 import MuiAlert from '@material-ui/lab/Alert';
 
@@ -13,20 +16,41 @@ class UpdateUser extends Component {
         this.onChangeLastName = this.onChangeLastName.bind(this);
         this.onChangeGrade = this.onChangeGrade.bind(this);
         this.handleClose = this.handleClose.bind(this);
+        this.onChangeBio = this.onChangeBio.bind(this);
+        this.onChangeSubject = this.onChangeSubject.bind(this);
+        this.onChangeTutorAvailability = this.onChangeTutorAvailability.bind(this);
         
         this.onSubmit = this.onSubmit.bind(this);
 
         this.state = {
+            _id: null,
+            email: null,
+            subjects: [],
+            tutorAvailability: [],
             displayName: null,
+            grade: 0,
             firstName: null,
             lastName: null,
-            image: null,
-            hours: null,
-            grade: 0,
-            contacts: [null],
+            bio: null,
             openSuccess: false,
             openErr: false
         }
+    }
+
+    async componentDidMount() {
+        api.getUser().then(json => {
+            this.setState({
+                _id: json._id,
+                email: json.email,
+                subjects: json.subjects,
+                tutorAvailability: json.tutorAvailability,
+                displayName: json.displayName,
+                grade: json.grade,
+                firstName: json.firstName,
+                lastName: json.lastName,
+                bio: json.bio,
+            })
+        });
     }
 
     onChangeDisplayName(e) {
@@ -53,11 +77,32 @@ class UpdateUser extends Component {
         });
     }
 
-    onChangeGrade(e) {
+    onChangeGrade(e,v) {
+    console.log(v)
         this.setState({
-            grade: e.target.value,
+            grade: v.i,
             openSuccess: false,
             openErr: false
+        });
+    }
+
+    onChangeBio(e) {
+        this.setState({
+            bio: e.target.value,
+            openSuccess: false,
+            openErr: false
+        });
+    }
+
+    onChangeSubject(e) {
+        this.setState({
+            subjects: this.state.subjects.filter((subject)=>{return e.target.toString().replace(/%20/g, " ").indexOf(subject)<0})
+        });
+    }
+
+    onChangeTutorAvailability(e) {
+        this.setState({
+            tutorAvailability: this.state.tutorAvailability.filter((t)=>{return e.target.toString().indexOf(t.toString())<0})
         });
     }
 
@@ -69,9 +114,9 @@ class UpdateUser extends Component {
             grade: this.state.grade,
             firstName: this.state.firstName,
             lastName: this.state.lastName,
-            image: this.props.user_data.image,
-            hours: this.props.user_data.hours,
-            contacts: this.props.user_data.contacts
+            bio: this.state.bio,
+            subjects: this.state.subjects,
+            tutorAvailability: this.state.tutorAvailability,
         }
 
         if(this.state.grade === 0 && this.props.user_data.grade === 0){
@@ -101,64 +146,159 @@ class UpdateUser extends Component {
     };
 
     render() {
-        return (
-            <div className="row">
-                <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
-                    <div className="row">
-                        <form className="col s12" onSubmit={this.onSubmit} id="User_Update_Form">
-                            <div className="row">
-                                <div className="input-field col s6">
-                                    <input id="name" type="text" className="validate" onChange={this.onChangeDisplayName}/>
-                                    <label for="name">Display Name</label>
-                                </div>
-                                <div class="input-field col s6">
-                                    <select id="grade" onChange={this.onChangeGrade} value={this.state.grade}>
-                                        <option value="0" disabled selected>Select your grade</option>
-                                        <option value="7">7</option>
-                                        <option value="8">8</option>
-                                        <option value="9">9</option>
-                                        <option value="10">10</option>
-                                        <option value="11">11</option>
-                                        <option value="12">12</option>
-                                        <option value="13">College and above</option>
-                                    </select>
-                                    <label>Grade</label>
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="input-field col s6">
-                                    <input id="first_name" type="text" className="validate" onChange={this.onChangeFirstName}/>
-                                    <label for="first_name">First Name</label>
-                                </div>
-                                <div className="input-field col s6">
-                                    <input id="last_name" type="text" className="validate" onChange={this.onChangeLastName}/>
-                                    <label for="last_name">Last Name</label>
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="input-field col s12">
-                                    <input placeholder="" disabled value={this.props.user_data.email} id="email" type="email" className="validate"/>
-                                    <label for="email">Email</label>
-                                </div>
-                            </div>
-                            <input type="submit" value="Update User Info" className="waves-effect waves-light btn tertiary-color-background"/>
-                        </form>
+        if (!this.state._id){
+            return(
+                <div className="center">
+                    <div className="preloader-wrapper big active">
+                        <div className="spinner-layer spinner-blue-only">
+                        <div className="circle-clipper left">
+                            <div className="circle"></div>
+                        </div><div className="gap-patch">
+                            <div className="circle"></div>
+                        </div><div className="circle-clipper right">
+                            <div className="circle"></div>
+                        </div>
+                        </div>
                     </div>
                 </div>
-                <Snackbar open={this.state.openErr} autoHideDuration={6000} onClose={this.handleClose}>
-                    <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="error">
-                        Please input your grade
-                    </MuiAlert>
-                </Snackbar>
-                <Snackbar open={this.state.openSuccess} autoHideDuration={6000} onClose={this.handleClose}>
-                    <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="success">
-                        Your user info has been successfully changed
-                    </MuiAlert>
-                </Snackbar>
+            )
+        }
+        return (
+            <div>
+                <div className="row">
+                    <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
+                        <div className="card-panel grey lighten-5">
+                            <div className="row">
+                                <div className="col s3 xl1">
+                                    <a href={"/user/"+this.props.user_data._id}><img className="circle responsive-img" alt={this.state.displayName+"'s pfp"} src={this.props.user_data.image}/></a>
+                                </div>
+                                <div className="col s11">
+                                    <h6 className="primary-color">{this.state.displayName}</h6>
+                                    <div className="primary-color"><span className="black-text">Grade: </span>{GradeList[GradeList.findIndex((item)=>{return item.i === this.state.grade})].grade}</div>
+                                    {this.state.subjects.map((v,i,ar) => {
+                                        if (ar.length === 0) return null
+                                        else if (i === 0) return <span>Subjects {this.state.firstName} can tutor: <a className="waves-effect waves-light" href={"#"+v} onClick={this.onChangeSubject}>{v+" "}<i className="tiny material-icons">clear</i></a></span>
+                                        else return <span className="secondary-color">, <a className="waves-effect waves-light" href={"#"+v} onClick={this.onChangeSubject}>{v+" "}<i className="tiny material-icons">clear</i></a></span>
+                                    })}
+                                    <div>
+                                        {(this.state.bio)?"About "+this.state.firstName+":":null}
+                                        <div className="secondary-color">{this.state.bio}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="row">
+                                {this.state.tutorAvailability.map((v,i,ar) => {
+                                    if (ar.length === 0) return null;
+                                    var t = moment(v).local()
+                                    if (i === 0) {
+                                        return(
+                                            <span>
+                                                <div className="divider"></div>
+                                                <h6>Tutor Availability:</h6>
+                                                <h6 className="primary-color">{t.format("dddd, MMMM Do YYYY")}</h6>
+                                                <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
+                                            </span>
+                                        )
+                                    } else {
+                                        var t0 = moment(ar[i-1]).local()
+                                        if (t.format("d") !== t0.format("d")) {
+                                            return(
+                                                <span>
+                                                    <div className="divider"></div>
+                                                    <h6 className="primary-color">{t.format("dddd, MMMM Do YYYY")}</h6>
+                                                    <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
+                                                </span>
+                                            )
+                                        } else return <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
+                                    }
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="row">
+                    <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
+                        <div className="row">
+                            <form className="col s12" onSubmit={this.onSubmit} id="User_Update_Form">
+                                <div className="row">
+                                    <div className="input-field col s12">
+                                        <TextField id="name" fullWidth onChange={this.onChangeDisplayName} label="Display Name" defaultValue={this.state.displayName}/>
+                                    </div>
+                                </div>
+                                <div className="row">
+                                    <div className="input-field col s6">
+                                        <TextField id="first_name" fullWidth onChange={this.onChangeFirstName} label="First name" defaultValue={this.state.firstName}/>
+                                    </div>
+                                    <div className="input-field col s6">
+                                        <TextField id="last_name" fullWidth onChange={this.onChangeLastName} label="Last name" defaultValue={this.state.lastName}/>
+                                    </div>
+                                </div>
+                                <div className="row">
+                                    <div className="input-field col s12">
+                                        <TextField disabled id="email" fullWidth type="email" defaultValue={this.state.email} label="Email" className="validate"/>
+                                    </div>
+                                </div>
+                                <div className="row">
+                                    <div class="input-field col s12">
+                                        <Autocomplete
+                                            id="grade-level"
+                                            options={GradeList}
+                                            getOptionLabel={(option) => option.grade}
+                                            defaultValue={GradeList[GradeList.findIndex((item)=>{return item.i === this.state.grade})]}
+                                            onChange={this.onChangeGrade}
+                                            renderInput={(params) => (
+                                            <TextField
+                                                {...params}
+                                                label="Grade"
+                                            />
+                                            )}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="row">
+                                    <div className="input-field col s12">
+                                        <TextField
+                                            margin="normal"
+                                            id="standard-multiline-static"
+                                            multiline
+                                            fullWidth
+                                            placeholder="Your Bio: (ex: I'm a junior in University High School.)"
+                                            label="Bio:"
+                                            defaultValue={this.state.bio}
+                                            helperText="Provide information about you for your peers"
+                                            onChange={this.onChangeBio}
+                                        />
+                                    </div>
+                                </div>
+                                <input type="submit" value="Update" className="waves-effect waves-light btn tertiary-color-background"/>
+                            </form>
+                        </div>
+                    </div>
+                    <Snackbar open={this.state.openErr} autoHideDuration={6000} onClose={this.handleClose}>
+                        <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="error">
+                            Please input your grade
+                        </MuiAlert>
+                    </Snackbar>
+                    <Snackbar open={this.state.openSuccess} autoHideDuration={6000} onClose={this.handleClose}>
+                        <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="success">
+                            Your user info has been successfully changed
+                        </MuiAlert>
+                    </Snackbar>
+                </div>
             </div>
         )
     }
 };
 
-export default UpdateUser;
+const GradeList = [
+    {grade: "7", i: 7},
+    {grade: "8", i: 8},
+    {grade: "9", i: 9},
+    {grade: "10", i: 10},
+    {grade: "11", i: 11},
+    {grade: "12", i: 12},
+    {grade: "College and above", i: 13},
+    {grade: "unknown", i: 0},
+]
 
+export default UpdateUser;

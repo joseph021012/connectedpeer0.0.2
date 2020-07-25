@@ -10,7 +10,6 @@ import Dashboard from './Dashboard';
 import UpdateUser from './UpdateUser';
 import PostTutor from './PostTutor';
 import UserInfoWithRouter from './UserInfo';
-import Error404 from './Error404';
 
 class Home extends Component {
   constructor() {
@@ -40,18 +39,18 @@ class Home extends Component {
             user_data={this.state.user_data}
           />
         )} />
-        <Route path="/update" render={() =>(
+        <Route path="/user/:userId" render = {() =>(
+          <UserInfoWithRouter
+            user_data={this.state.user_data}
+          />
+        )}/>
+        <Route exact path="/user/update" render={() =>(
           <UpdateUser
             user_data={this.state.user_data}
           />
         )}/>
         <Route path="/tutor" render={() =>(
           <PostTutor
-            user_data={this.state.user_data}
-          />
-        )}/>
-        <Route path="/user/:userId" render = {() =>(
-          <UserInfoWithRouter
             user_data={this.state.user_data}
           />
         )}/>
