@@ -117,7 +117,7 @@ router.post('/tutorPost', async (req, res) => {
   try{
     req.user.subjects = req.body.subjects;
     req.user.bio = req.body.bio || req.user.bio;
-    req.user.tutorAvailability = (req.body.tutorAvailability.length>0)?req.body.tutorAvailability.sort():req.user.tutorAvailability,
+    req.user.tutorAvailability = req.body.tutorAvailability.sort() || req.user.tutorAvailability,
     req.user.save();
 
     for (var i = 0; i < req.body.tutorAvailability.length; i++) {
@@ -149,9 +149,9 @@ const SubjectList = [
   "Geometry",
   "Precalculus",
   "AP Statistics",
-  "Calulus",
-  "AP Calulus AB",
-  "AP Calulus BC",
+  "Calculus",
+  "AP Calculus AB",
+  "AP Calculus BC",
   "AP Economics Micro",
   "AP Economics Macro",
   "Biology",

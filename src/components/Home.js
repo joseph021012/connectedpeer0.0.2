@@ -49,7 +49,7 @@ class Home extends Component {
             user_data={this.state.user_data}
           />
         )}/>
-        <Route path="/tutor" render={() =>(
+        <Route path="/volunteer" render={() =>(
           <PostTutor
             user_data={this.state.user_data}
           />

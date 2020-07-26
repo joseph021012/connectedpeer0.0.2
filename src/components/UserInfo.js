@@ -8,9 +8,6 @@ class UserInfo extends Component {
     constructor(props) {
         super(props);
 
-        this.onChangeSubject = this.onChangeSubject.bind(this);
-        this.onChangeTutorAvailability = this.onChangeTutorAvailability.bind(this);
-
         this.state = {
             userId: null,
             subjects: [],
@@ -25,20 +22,6 @@ class UserInfo extends Component {
         api.getUserWithId(userId).then(json => {
             this.setState({user_data: json, subjects: json.subjects, tutorAvailability: json.tutorAvailability})
         });
-    }
-
-    async onChangeSubject(e) {
-        await this.setState({
-            subjects: this.state.subjects.filter((subject)=>{return e.target.toString().replace(/%20/g, " ").indexOf(subject)<0})
-        });
-        api.postUserUpdate({subjects: this.state.subjects});
-    }
-
-    async onChangeTutorAvailability(e) {
-        await this.setState({
-            tutorAvailability: this.state.tutorAvailability.filter((t)=>{return e.target.toString().indexOf(t.toString())<0})
-        });
-        api.postUserUpdate({tutorAvailability: this.state.tutorAvailability});
     }
 
     render(){
@@ -69,11 +52,11 @@ class UserInfo extends Component {
                             <div className="card-panel grey lighten-5">
                                 <div className="row">
                                     <div className="col s3 xl1">
-                                        <a href={"/user/"+this.props.user_data._id}><img className="circle responsive-img" alt={this.state.user_data.displayName+"'s pfp"} src={this.state.user_data.image}/></a>
+                                        <a href={"/user/"+this.state.user_data._id}><img className="circle responsive-img" alt={this.state.user_data.displayName+"'s pfp"} src={this.state.user_data.image}/></a>
                                     </div>
                                     <div className="col s11">
                                         <h6 className="primary-color">{this.state.user_data.displayName}</h6>
-                                        <div className="primary-color"><span className="black-text">Grade: </span>{GradeList[GradeList.findIndex((item)=>{return item.i === this.state.user_data.grade})].grade}</div>
+                                        {()=>{if(this.state.user_data.grade > 0)return<div className="primary-color"><span className="black-text">Grade: </span>{GradeList[GradeList.findIndex((item)=>{return item.i === this.state.user_data.grade})].grade}</div>}}
                                         {this.state.subjects.map((v,i,ar) => {
                                             if (ar.length === 0) return null
                                             else if (i === 0) return <span>Subjects {this.state.user_data.firstName} can tutor: <a className="waves-effect waves-light" href={"#"+v}>{v}</a></span>
@@ -129,7 +112,6 @@ const GradeList = [
     {grade: "11", i: 11},
     {grade: "12", i: 12},
     {grade: "College and above", i: 13},
-    {grade: "unknown", i: 0},
 ]
 
 const UserInfoWithRouter = withRouter(UserInfo);

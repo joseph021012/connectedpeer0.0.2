@@ -174,7 +174,7 @@ class UpdateUser extends Component {
                                 </div>
                                 <div className="col s11">
                                     <h6 className="primary-color">{this.state.displayName}</h6>
-                                    <div className="primary-color"><span className="black-text">Grade: </span>{GradeList[GradeList.findIndex((item)=>{return item.i === this.state.grade})].grade}</div>
+                                    {()=>{if(this.state.grade > 0)return<div className="primary-color"><span className="black-text">Grade: </span>{GradeList[GradeList.findIndex((item)=>{return item.i === this.state.grade})].grade}</div>}}
                                     {this.state.subjects.map((v,i,ar) => {
                                         if (ar.length === 0) return null
                                         else if (i === 0) return <span>Subjects {this.state.firstName} can tutor: <a className="waves-effect waves-light" href={"#"+v} onClick={this.onChangeSubject}>{v+" "}<i className="tiny material-icons">clear</i></a></span>
@@ -244,7 +244,7 @@ class UpdateUser extends Component {
                                             id="grade-level"
                                             options={GradeList}
                                             getOptionLabel={(option) => option.grade}
-                                            defaultValue={GradeList[GradeList.findIndex((item)=>{return item.i === this.state.grade})]}
+                                            defaultValue={(this.state.grade>0)?GradeList[GradeList.findIndex((item)=>{return item.i === this.state.grade})]:null}
                                             onChange={this.onChangeGrade}
                                             renderInput={(params) => (
                                             <TextField
@@ -298,7 +298,6 @@ const GradeList = [
     {grade: "11", i: 11},
     {grade: "12", i: 12},
     {grade: "College and above", i: 13},
-    {grade: "unknown", i: 0},
 ]
 
 export default UpdateUser;
