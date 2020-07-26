@@ -20,6 +20,11 @@ router.get('/user', async (req, res) => {
   UserService.get(req, res);
 });
 
+// returns user past appointments data
+router.get('/userPastAppointments', async (req, res) => {
+  UserService.getPastAppointments(req, res);
+});
+
 // returns some users data
 router.get('/user/:id', async (req, res) => {
   UserService.getWithID(req, res);
@@ -37,6 +42,10 @@ router.post('/tutorPost', async (req, res) => {
 
 router.post('/makeAppointment', async (req, res) => {
   AppointmentService.make(req, res);
+})
+
+router.post('/cancelAppointment', async (req, res) => {
+  AppointmentService.cancel(req, res);
 })
 
 module.exports = router

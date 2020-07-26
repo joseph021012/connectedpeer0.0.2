@@ -24,12 +24,13 @@ class MakeAppointment extends Component {
     async onSubmit(e) {
         e.preventDefault();
         
-        const newAppointment = {appointment:[this.props.appointment_time, this.props.user_data._id, this.props.tutor_data._id]};
+        const newAppointment = {appointment:[this.props.appointment_time, this.props.user_data._id, this.props.tutor_data._id, null, null, false, false]};
 
         await api.makeAppointment(newAppointment).then(json => {
-            if (json.success) this.setState({openSuccess: true})
-            else this.setState({openErr: true})
+            if (json.success) this.setState({openSuccess: true});
+            else this.setState({openErr: true});
         })
+        this.props.updateState();
     }
 
     render(){

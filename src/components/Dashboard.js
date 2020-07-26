@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import ShowAppointments from './ShowAppointments';
 
 class Dashboard extends Component {
     render(){
@@ -22,13 +23,28 @@ class Dashboard extends Component {
         if (this.props.user_data.grade === 0) window.location.href = "/user/update";
         var goal = 10 ** Math.ceil(Math.log10(this.props.user_data.hours+1))
         return (
-            <div className="row">
-                <div className="col s12 m6 offset-m3 l6 offset-l3">
-                    <h4 className="primary-color">Welcome {this.props.user_data.displayName}</h4>
-                    <div>You have volunteered for: {this.props.user_data.hours} hours</div>
-                    <div>Current Goal: {goal} hours</div>
-                    <div className="progress">    
-                        <div className="determinate" style={{width: this.props.user_data.hours/goal*100 + "%"}}></div>
+            <div>
+                <div className="row">
+                    <div className="col s12 m6 offset-m3 l6 offset-l3">
+                        <h4 className="primary-color">Welcome {this.props.user_data.displayName}</h4>
+                        <div>You have volunteered for: {this.props.user_data.hours} hours</div>
+                        <div>Current Goal: {goal} hours</div>
+                        <div className="progress">    
+                            <div className="determinate cyan" style={{width: this.props.user_data.hours/goal*100 + "%"}}></div>
+                        </div>
+                    </div>
+                </div>
+                <div className="row">
+                    <div className="col s12 l3 offset-l3">
+                        <ShowAppointments user_data={this.props.user_data} updateState={this.props.updateState}/>
+                    </div>
+                    <div className="col s12 l3">
+                        <div className="card-panel flex-container">
+                            <h5 className="blue-text space-between">Learn as a peer student! <a class="waves-effect waves-light btn-large blue" href="/learn">Go</a></h5>
+                        </div>
+                        <div className="card-panel flex-container">
+                            <h5 className="cyan-text space-between">Volunteer as a peer tutor! <a class="waves-effect waves-light btn-large cyan" href="/volunteer">Go</a></h5>
+                        </div>
                     </div>
                 </div>
             </div>

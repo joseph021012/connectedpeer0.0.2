@@ -56,7 +56,16 @@ const api = {
         reject(err);
       });
     });
-  }
+  },
+  cancelAppointment(obj) {
+    return new Promise((resolve, reject) => {
+      axios.post(`${baseAPI}/cancelAppointment`, obj)
+      .then(response => resolve(response.data))
+      .catch(err => {
+        reject(err);
+      });
+    });
+  },
 };
 
 export default api;

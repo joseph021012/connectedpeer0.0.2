@@ -20,13 +20,15 @@ class ShowAppointments extends Component {
                 </div>
             )
         }
-        return (
+        if(this.props.user_data.appointments.length > 0) return(
             <div>
-                {this.props.user_data.appointments.map((v) => {
-                    return <ShowAppointment user_data={this.props.user_data} appointment={v}/>
+                <h4 className="primary-color">Future Appointments:</h4>
+                {this.props.user_data.appointments.map((v,i,ar) => {
+                    return <ShowAppointment user_data={this.props.user_data} appointment={v} updateState={this.props.updateState}/>
                 })}
             </div>
-        );
+        )
+        else return <h4 className="primary-color">You have no future appointments</h4>
     }
 };
 

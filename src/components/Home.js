@@ -16,6 +16,8 @@ class Home extends Component {
   constructor() {
     super();
 
+    this.updateState = this.updateState.bind(this);
+
     this.state = {
       logged_in: true,
       user_data: {},
@@ -25,6 +27,10 @@ class Home extends Component {
 
   async componentDidMount() {
     api.getLoggedIn().then(json => this.setState({logged_in: json}));
+    api.getUser().then(json => this.setState({user_data: json}));
+  }
+
+  updateState() {
     api.getUser().then(json => this.setState({user_data: json}));
   }
 
@@ -38,6 +44,7 @@ class Home extends Component {
         <Route exact path="/" render={() =>(
           <Dashboard
             user_data={this.state.user_data}
+            updateState={this.updateState}
           />
         )} />
         <Route path="/user/:userId" render = {() =>(
@@ -56,9 +63,14 @@ class Home extends Component {
           />
         )}/>
         <Route path="/appointments" render={() =>(
-          <ShowAppointments
-            user_data={this.state.user_data}
-          />
+          <div className="row">
+            <div className="col s12 m8 offset-m2">
+              <ShowAppointments
+                user_data={this.state.user_data}
+                updateState={this.updateState}
+              />
+            </div>
+          </div>
         )}/>
       </div>
     );

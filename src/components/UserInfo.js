@@ -9,20 +9,27 @@ class UserInfo extends Component {
     constructor(props) {
         super(props);
 
+        this.handleChange = this.handleChange.bind(this);
+
         this.state = {
             userId: null,
             subjects: [],
             tutorAvailability: [],
             chosenDate: null,
-            user_data: {}
+            current_appointments: [],
+            user_data: {appointments: []}
         }
+    }
+
+    handleChange() {
+        api.getUser().then(json => this.setState({current_appointments: json.appointments}));
     }
 
     async componentDidMount() {
         const userId = this.props.match.params.userId;
         await this.setState({userId: userId})
         api.getUserWithId(userId).then(json => {
-            this.setState({user_data: json, subjects: json.subjects, tutorAvailability: json.tutorAvailability})
+            this.setState({user_data: json, subjects: json.subjects, tutorAvailability: json.tutorAvailability, current_appointments: this.props.user_data.appointments})
         });
     }
 
@@ -74,8 +81,8 @@ class UserInfo extends Component {
                                     {this.state.tutorAvailability.map((v,i,ar) => {
                                         if (ar.length === 0 || this.state.subjects.length === 0) return null;
                                         var t = moment(v).local()
-                                        if (this.state.user_data.appointments.flat().indexOf(v)>=0 || this.state.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.state.user_data.appointments.flat().indexOf(v+1800000)>=0) i++;
-                                        if (this.props.user_data.appointments.flat().indexOf(v)>=0 || this.props.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.props.user_data.appointments.flat().indexOf(v+1800000)>=0) i++;
+                                        if (this.state.user_data.appointments.flat().indexOf(v)>=0 || this.state.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.state.user_data.appointments.flat().indexOf(v+1800000)>=0) return null;
+                                        if (this.state.current_appointments.flat().indexOf(v)>=0 || this.state.current_appointments.flat().indexOf(v-1800000)>=0 || this.state.current_appointments.flat().indexOf(v+1800000)>=0) return null;
                                         if (i === 0) {
                                             return(
                                                 <span>
@@ -98,8 +105,8 @@ class UserInfo extends Component {
                                             } else return <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={()=>this.setState({chosenDate: v})}>{t.format("h:mm A")}</a></span>
                                         }
                                     })}
-                                    {(this.state.tutorAvailability.length>0)?<div><div className="divider"/><div style={{margin: "1.5em"}}/><a className="waves-effect waves-light btn modal-trigger" href="#makeAppointmentModal">Modal</a></div>:null}
-                                    <MakeAppointment tutor_data={this.state.user_data} user_data={this.props.user_data} appointment_time={this.state.chosenDate}/>
+                                    {(this.state.tutorAvailability.length>0)?<div><div className="divider"/><div style={{margin: "1.5em"}}/><a className="waves-effect waves-light btn modal-trigger" href="#makeAppointmentModal">Make Appointment</a></div>:null}
+                                    <MakeAppointment tutor_data={this.state.user_data} user_data={this.props.user_data} appointment_time={this.state.chosenDate} updateState={this.handleChange}/>
                                 </div>
                             </div>
                         </div>

@@ -1,32 +1,32 @@
 const TutorTimes = require('./models/TutorTimes')
 
 async function post(req, res) {
-    try{
-        req.user.subjects = req.body.subjects.sort((a, b) => SubjectList.indexOf(a) - SubjectList.indexOf(b));
-        req.user.bio = req.body.bio;
-        req.user.tutorAvailability = req.body.tutorAvailability.sort(),
-        req.user.save();
-    
-        for (var i = 0; i < req.body.tutorAvailability.length; i++) {
-          let tutorTime = await TutorTimes.findOne({ time: req.body.tutorAvailability[i] });
-    
-          if (tutorTime) {
-            if (tutorTime.tutors.indexOf(req.user._id) < 0){
-              tutorTime.tutors.push(req.user._id);
-              tutorTime.save();
-            }
-          } else {
-            tutorTime = new TutorTimes({
-              time: req.body.tutorAvailability[i],
-              tutors: [req.user._id],
-            });
-            tutorTime.save();
-          }
+  try{
+    req.user.subjects = req.body.subjects.sort((a, b) => SubjectList.indexOf(a) - SubjectList.indexOf(b));
+    req.user.bio = req.body.bio;
+    req.user.tutorAvailability = req.body.tutorAvailability.sort(),
+    req.user.save();
+
+    for (var i = 0; i < req.body.tutorAvailability.length; i++) {
+      let tutorTime = await TutorTimes.findOne({ time: req.body.tutorAvailability[i] });
+
+      if (tutorTime) {
+        if (tutorTime.tutors.indexOf(req.user._id) < 0){
+          tutorTime.tutors.push(req.user._id);
+          tutorTime.save();
         }
-      } catch (err) {
-        console.error(err)
-        res.status(500).send(err);
+      } else {
+        tutorTime = new TutorTimes({
+          time: req.body.tutorAvailability[i],
+          tutors: [req.user._id],
+        });
+        tutorTime.save();
       }
+    }
+  } catch (err) {
+    console.error(err)
+    res.status(500).send(err);
+  }
 }
 
 const SubjectList = [
