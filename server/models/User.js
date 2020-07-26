@@ -49,6 +49,10 @@ const UserSchema = new mongoose.Schema({
     type: Array,
     default: [],
   },
+  appointments:{
+    type: Array,
+    default: [],
+  },
   createdAt: {
     type: Date,
     default: Date.now,

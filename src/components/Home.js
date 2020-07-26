@@ -10,6 +10,7 @@ import Dashboard from './Dashboard';
 import UpdateUser from './UpdateUser';
 import PostTutor from './PostTutor';
 import UserInfoWithRouter from './UserInfo';
+import ShowAppointments from './ShowAppointments';
 
 class Home extends Component {
   constructor() {
@@ -51,6 +52,11 @@ class Home extends Component {
         )}/>
         <Route path="/volunteer" render={() =>(
           <PostTutor
+            user_data={this.state.user_data}
+          />
+        )}/>
+        <Route path="/appointments" render={() =>(
+          <ShowAppointments
             user_data={this.state.user_data}
           />
         )}/>

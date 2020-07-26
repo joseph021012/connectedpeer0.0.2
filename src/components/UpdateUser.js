@@ -166,7 +166,7 @@ class UpdateUser extends Component {
         return (
             <div>
                 <div className="row">
-                    <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
+                    <div className="col s12 m6 offset-m3 l6 offset-l3">
                         <div className="card-panel grey lighten-5">
                             <div className="row">
                                 <div className="col s3 xl1">
@@ -195,7 +195,7 @@ class UpdateUser extends Component {
                                             <span>
                                                 <div className="divider"></div>
                                                 <h6>Tutor Availability:</h6>
-                                                <h6 className="primary-color">{t.format("dddd, MMMM Do YYYY")}</h6>
+                                                <h6 className="primary-color">{t.format("dddd MMMM Do, YYYY")}</h6>
                                                 <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
                                             </span>
                                         )
@@ -205,7 +205,7 @@ class UpdateUser extends Component {
                                             return(
                                                 <span>
                                                     <div className="divider"></div>
-                                                    <h6 className="primary-color">{t.format("dddd, MMMM Do YYYY")}</h6>
+                                                    <h6 className="primary-color">{t.format("dddd MMMM Do, YYYY")}</h6>
                                                     <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
                                                 </span>
                                             )
@@ -217,7 +217,7 @@ class UpdateUser extends Component {
                     </div>
                 </div>
                 <div className="row">
-                    <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
+                    <div className="col s12 m6 offset-m3 l6 offset-l3">
                         <div className="row">
                             <form className="col s12" onSubmit={this.onSubmit} id="User_Update_Form">
                                 <div className="row">
@@ -239,7 +239,7 @@ class UpdateUser extends Component {
                                     </div>
                                 </div>
                                 <div className="row">
-                                    <div class="input-field col s12">
+                                    <div className="input-field col s12">
                                         <Autocomplete
                                             id="grade-level"
                                             options={GradeList}

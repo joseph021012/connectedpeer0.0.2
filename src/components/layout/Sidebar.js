@@ -27,19 +27,19 @@ class Sidebar extends Component {
                     <li><a className="waves-effect" href="/volunteer">Volunteer as a Tutor</a></li>
                     <li><div className="divider"></div></li>
                     <li><a className="subheader" href="#!">Contacts</a></li>
-                    <li><a className="waves-effect secondary-color-background" href="#chat">
+                    <li><a className="waves-effect tertiary-color-background" href="/user/5f193eed8400ff269837c2b7">
                         <div className="row center">
                             <div className="col s2"><Avatar variant="square" className="avatar-helper" src={this.props.user_data.image} alt="user pfp"/></div>
                             <div className="col s10"> John Doe</div>
                         </div>
                     </a></li>
-                    <li><a className="waves-effect secondary-color-background" href="#chat">
+                    <li><a className="waves-effect tertiary-color-background" href="#chat">
                         <div className="row center">
                             <div className="col s2"><Avatar variant="square" className="avatar-helper" src={this.props.user_data.image} alt="user pfp"/></div>
                             <div className="col s10"> Jane Doe</div>
                         </div>
                     </a></li>
-                    <li><a className="waves-effect secondary-color-background" href="#chat">
+                    <li><a className="waves-effect tertiary-color-background" href="#chat">
                         <div className="row center">
                             <div className="col s2"><Avatar variant="square" className="avatar-helper" src={this.props.user_data.image} alt="user pfp"/></div>
                             <div className="col s10"> Jameson Doe The 3rd</div>

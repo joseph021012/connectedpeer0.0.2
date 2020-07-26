@@ -47,6 +47,15 @@ const api = {
         reject(err);
       });
     });
+  },
+  makeAppointment(obj) {
+    return new Promise((resolve, reject) => {
+      axios.post(`${baseAPI}/makeAppointment`, obj)
+      .then(response => resolve(response.data))
+      .catch(err => {
+        reject(err);
+      });
+    });
   }
 };
 

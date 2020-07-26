@@ -3,6 +3,7 @@ import moment from 'moment';
 import { withRouter } from 'react-router-dom';
 import api from '../api';
 import UpdateUser from './UpdateUser';
+import MakeAppointment from './MakeAppointment';
 
 class UserInfo extends Component {
     constructor(props) {
@@ -12,6 +13,7 @@ class UserInfo extends Component {
             userId: null,
             subjects: [],
             tutorAvailability: [],
+            chosenDate: null,
             user_data: {}
         }
     }
@@ -48,7 +50,7 @@ class UserInfo extends Component {
             return (
                 <div>
                     <div className="row">
-                        <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
+                        <div className="col s12 m6 offset-m3 l6 offset-l3">
                             <div className="card-panel grey lighten-5">
                                 <div className="row">
                                     <div className="col s3 xl1">
@@ -72,13 +74,15 @@ class UserInfo extends Component {
                                     {this.state.tutorAvailability.map((v,i,ar) => {
                                         if (ar.length === 0 || this.state.subjects.length === 0) return null;
                                         var t = moment(v).local()
+                                        if (this.state.user_data.appointments.flat().indexOf(v)>=0 || this.state.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.state.user_data.appointments.flat().indexOf(v+1800000)>=0) i++;
+                                        if (this.props.user_data.appointments.flat().indexOf(v)>=0 || this.props.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.props.user_data.appointments.flat().indexOf(v+1800000)>=0) i++;
                                         if (i === 0) {
                                             return(
                                                 <span>
                                                     <div className="divider"></div>
                                                     <h6>Tutor Availability:</h6>
-                                                    <h6 className="primary-color">{t.format("dddd, MMMM Do YYYY")}</h6>
-                                                    <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+t.format("h:mm")}>{t.format("h:mm A")}</a></span>
+                                                    <h6 className="primary-color">{t.format("dddd MMMM Do, YYYY")}</h6>
+                                                    <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={()=>this.setState({chosenDate: v})}>{t.format("h:mm A")}</a></span>
                                                 </span>
                                             )
                                         } else {
@@ -87,13 +91,15 @@ class UserInfo extends Component {
                                                 return(
                                                     <span>
                                                         <div className="divider"></div>
-                                                        <h6 className="primary-color">{t.format("dddd, MMMM Do YYYY")}</h6>
-                                                        <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+t.format("h:mm")}>{t.format("h:mm A")}</a></span>
+                                                        <h6 className="primary-color">{t.format("dddd MMMM Do, YYYY")}</h6>
+                                                        <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={()=>this.setState({chosenDate: v})}>{t.format("h:mm A")}</a></span>
                                                     </span>
                                                 )
-                                            } else return <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+t.format("h:mm")}>{t.format("h:mm A")}</a></span>
+                                            } else return <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={()=>this.setState({chosenDate: v})}>{t.format("h:mm A")}</a></span>
                                         }
                                     })}
+                                    {(this.state.tutorAvailability.length>0)?<div><div className="divider"/><div style={{margin: "1.5em"}}/><a className="waves-effect waves-light btn modal-trigger" href="#makeAppointmentModal">Modal</a></div>:null}
+                                    <MakeAppointment tutor_data={this.state.user_data} user_data={this.props.user_data} appointment_time={this.state.chosenDate}/>
                                 </div>
                             </div>
                         </div>

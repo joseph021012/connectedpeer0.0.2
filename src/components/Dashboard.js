@@ -23,7 +23,7 @@ class Dashboard extends Component {
         var goal = 10 ** Math.ceil(Math.log10(this.props.user_data.hours+1))
         return (
             <div className="row">
-                <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
+                <div className="col s12 m6 offset-m3 l6 offset-l3">
                     <h4 className="primary-color">Welcome {this.props.user_data.displayName}</h4>
                     <div>You have volunteered for: {this.props.user_data.hours} hours</div>
                     <div>Current Goal: {goal} hours</div>

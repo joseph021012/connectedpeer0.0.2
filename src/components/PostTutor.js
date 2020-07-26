@@ -54,7 +54,6 @@ class PostTutor extends Component {
     }
 
     onChangeSubjects(e, v) {
-        console.log(v)
         this.setState({
             subjects: v,
             openSuccess: false,
@@ -74,13 +73,17 @@ class PostTutor extends Component {
         });
     }
 
-    onSubmit(e) {
+    async onSubmit(e) {
         e.preventDefault();
 
         var aStart = this.state.availableStart.clone();
         var aEnd = this.state.availableEnd.clone();
         aEnd = aStart.clone().startOf('day').hour(aEnd.hour()).minute(aEnd.minute()).utc().valueOf();
         aStart = aStart.utc().valueOf();
+
+        if (aEnd < aStart && aEnd - aStart <= 43200000){
+            aEnd = aEnd + 86400000;
+        }
 
         if (aStart + 3600000 > aEnd) {
             this.setState({
@@ -100,14 +103,14 @@ class PostTutor extends Component {
                 if (tutorAvailability.indexOf(i*1800000) < 0) tutorAvailability.push(i*1800000);
             }
             const newTutorPost = {
-                subjects: this.state.subjects,
-                bio: this.state.bio,
+                subjects: (this.state.subjects.length===0)?this.props.user_data.subjects:this.state.subjects,
+                bio: (!this.state.bio)?this.props.user_data.bio:this.state.bio,
                 tutorAvailability: tutorAvailability,
             }
             api.postTutorPost(newTutorPost);
             this.setState({
                 openSuccess: true
-            })
+            });
         }
     }
 
@@ -131,7 +134,7 @@ class PostTutor extends Component {
         }
         return (
             <div className="row">
-                <div className="col s12 m6 offset-m3 l6 offset-l3 z-depth-6">
+                <div className="col s12 m6 offset-m3 l6 offset-l3">
                     <div className="row">
                         <form className="col s12" onSubmit={this.onSubmit} id="Post_Tutor_Form">
                             <div className="row">
