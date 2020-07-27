@@ -10,8 +10,7 @@ export default function TutorSearchHelper(props) {
     const {
         tutors,
         hasMore,
-        loading,
-        error
+        loading
     } = GetTutorResults(props.query, pageNumber)
 
     const observer = useRef()
@@ -30,13 +29,12 @@ export default function TutorSearchHelper(props) {
         <>
         {tutors.map((tutor, index) => {
             if (tutors.length === index + 1) {
-                return <div ref={lastTutorElementRef}><TutorResult tutor={tutor} time={props.query.time} user_data={props.user_data}/></div>
+                return <div ref={lastTutorElementRef}><TutorResult tutor={tutor} time={props.query.time} user_data={props.user_data} updateState={props.updateState}/></div>
             } else {
-                return <TutorResult tutor={tutor} time={props.query.time} user_data={props.user_data}/>
+                return <TutorResult tutor={tutor} time={props.query.time} user_data={props.user_data} updateState={props.updateState}/>
             }
         })}
         <div>{(loading)?<div className="center"><div className="preloader-wrapper big active"><div className="spinner-layer spinner-blue-only"><div className="circle-clipper left"><div className="circle"></div></div><div className="gap-patch"><div className="circle"></div></div><div className="circle-clipper right"><div className="circle"></div></div></div></div></div>:null}</div>
-        <div>{error && 'Error'}</div>
         </>
     )
 }

@@ -32,7 +32,6 @@ async function post(req, res) {
 
 async function getTutors(req, res) {
   try{
-    console.log(req.body)
     var tutorIDs = []
     var i = 0;
     var t = 0;
@@ -51,20 +50,20 @@ async function getTutors(req, res) {
           tutors=tutorTime.tutors;
           for(var j = req.body.page*16-t; j < tutorTime.tutors.length; j++){
             User.findById(tutorTime.tutors[j], (err, tutor) => {
-              if (err) {
+              if (err || tutor === null) {
                 tutors.splice(tutors.indexOf(tutorTime.tutors[j]),1);
               } else {
                 if (!tutor.tutorAvailability.indexOf(req.body.q.time[i])) {
                   tutors.splice(tutors.indexOf(tutorTime.tutors[j]),1);
                 } else {
                   var subjectsFilterMet = true;
-                  for (subject in req.body.q.subjects){
-                    if (!tutor.subjects.indexOf(subject)){
+                  for (var k = 0; k < req.body.q.subjects.length; k++){
+                    if (!tutor.subjects.indexOf(req.body.q.subjects[k])){
                       subjectsFilterMet = false;
                       break;
                     }
                   }
-                  if (subjectsFilterMet && !tutor.appointments.flat().indexOf(req.body.q.time[i]-1800000) && !tutor.appointments.flat().indexOf(req.body.q.time[i]) && !tutor.appointments.flat().indexOf(req.body.q.time[i]+1800000)){
+                  if (subjectsFilterMet && tutor.appointments.flat().indexOf(req.body.q.time[i]-1800000) && tutor.appointments.flat().indexOf(req.body.q.time[i]) && tutor.appointments.flat().indexOf(req.body.q.time[i]+1800000)){
                     tutorIDs.push(tutor._id);
                     if (tutorIDs.length === 16) res.json({tutorIDs: tutorIDs, hasMore: true});
                   }

@@ -1,4 +1,4 @@
-import React, {Component, useRef} from 'react';
+import React, { Component } from 'react';
 import MomentUtils from '@date-io/moment';
 import moment from 'moment';
 import Grid from '@material-ui/core/Grid';
@@ -16,6 +16,7 @@ class TutorSearch extends Component {
         this.onChangeAvailableStart = this.onChangeAvailableStart.bind(this);
         this.onChangeAvailableEnd = this.onChangeAvailableEnd.bind(this);
         this.onChangeSubjects = this.onChangeSubjects.bind(this);
+        this.returnSearch = this.returnSearch.bind(this);
 
         this.onSubmit = this.onSubmit.bind(this);
 
@@ -30,6 +31,7 @@ class TutorSearch extends Component {
             openErrTime: false,
             openErrTime1: false,
             openErrSubjects: false,
+            searched: false,
         }
     }
 
@@ -84,12 +86,84 @@ class TutorSearch extends Component {
                 time.push(i*1800000);
             }
             this.setState({
+                searched: true,
                 query: {
                     time: time,
                     subjects: this.state.subjects,
                 }
             })
         }
+    }
+
+    returnSearch() {
+        if(this.state.searched) return null;
+        else return(
+            <form className="col s12" onSubmit={this.onSubmit} id="Find_Tutor_Form">
+                <div className="row">
+                    <div className="input-field col s12">
+                        <Grid container justify="space-between">
+                            <MuiPickersUtilsProvider utils={MomentUtils}>
+                                <KeyboardDatePicker
+                                    variant="inline"
+                                    margin="normal"
+                                    id="search_date"
+                                    label="Date"
+                                    format="M/D/YYYY"
+                                    value={this.state.availableStart}
+                                    onChange={this.onChangeAvailableStart}
+                                    KeyboardButtonProps={{
+                                        'aria-label': 'change date',
+                                    }}
+                                />
+                                <KeyboardTimePicker
+                                    variant="inline"
+                                    margin="normal"
+                                    id="time_start"
+                                    label="Time range start"
+                                    value={this.state.availableStart}
+                                    onChange={this.onChangeAvailableStart}
+                                    KeyboardButtonProps={{
+                                        'aria-label': 'change time',
+                                    }}
+                                />
+                                <KeyboardTimePicker
+                                    variant="inline"
+                                    margin="normal"
+                                    id="time_end"
+                                    label="Time range end"
+                                    value={this.state.availableEnd}
+                                    onChange={this.onChangeAvailableEnd}
+                                    KeyboardButtonProps={{
+                                        'aria-label': 'change time',
+                                    }}
+                                />
+                            </MuiPickersUtilsProvider>
+                        </Grid>
+                    </div>
+                </div>
+                <div className="row">
+                    <div className="input-field col s12">
+                        <Autocomplete
+                            multiple
+                            id="subjects"
+                            size="small"
+                            options={SubjectList}
+                            getOptionLabel={(option) => option}
+                            filterSelectedOptions
+                            onChange={this.onChangeSubjects}
+                            renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Subjects"
+                                helperText="Filter tutors by subjects"
+                            />
+                            )}
+                        />
+                    </div>
+                </div>
+                <input type="submit" value="Find tutors" className="waves-effect waves-light btn cyan"/>
+            </form>
+        )
     }
 
     render() {
@@ -114,73 +188,9 @@ class TutorSearch extends Component {
             <div className="row">
                 <div className="col s12 xl6 offset-xl3">
                     <div className="row">
-                        <form className="col s12" onSubmit={this.onSubmit} id="Find_Tutor_Form">
-                            <div className="row">
-                                <div className="input-field col s12">
-                                    <Grid container justify="space-between">
-                                        <MuiPickersUtilsProvider utils={MomentUtils}>
-                                            <KeyboardDatePicker
-                                                variant="inline"
-                                                margin="normal"
-                                                id="search_date"
-                                                label="Date"
-                                                format="M/D/YYYY"
-                                                value={this.state.availableStart}
-                                                onChange={this.onChangeAvailableStart}
-                                                KeyboardButtonProps={{
-                                                    'aria-label': 'change date',
-                                                }}
-                                            />
-                                            <KeyboardTimePicker
-                                                variant="inline"
-                                                margin="normal"
-                                                id="time_start"
-                                                label="Time range start"
-                                                value={this.state.availableStart}
-                                                onChange={this.onChangeAvailableStart}
-                                                KeyboardButtonProps={{
-                                                    'aria-label': 'change time',
-                                                }}
-                                            />
-                                            <KeyboardTimePicker
-                                                variant="inline"
-                                                margin="normal"
-                                                id="time_end"
-                                                label="Time range end"
-                                                value={this.state.availableEnd}
-                                                onChange={this.onChangeAvailableEnd}
-                                                KeyboardButtonProps={{
-                                                    'aria-label': 'change time',
-                                                }}
-                                            />
-                                        </MuiPickersUtilsProvider>
-                                    </Grid>
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="input-field col s12">
-                                    <Autocomplete
-                                        multiple
-                                        id="subjects"
-                                        size="small"
-                                        options={SubjectList}
-                                        getOptionLabel={(option) => option}
-                                        filterSelectedOptions
-                                        onChange={this.onChangeSubjects}
-                                        renderInput={(params) => (
-                                        <TextField
-                                            {...params}
-                                            label="Subjects"
-                                            helperText="Filter tutors by subjects"
-                                        />
-                                        )}
-                                    />
-                                </div>
-                            </div>
-                            <input type="submit" value="Find tutors" className="waves-effect waves-light btn cyan"/>
-                        </form>
+                        {this.returnSearch()}
                     </div>
-                    <TutorSearchHelper query={this.state.query} user_data={this.props.user_data}/>
+                    <TutorSearchHelper query={this.state.query} user_data={this.props.user_data} updateState={this.props.updateState}/>
                 </div>
                 <Snackbar open={this.state.openErrTime} autoHideDuration={6000} onClose={this.handleClose}>
                     <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="error">

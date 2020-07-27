@@ -56,6 +56,7 @@ class Home extends Component {
         <Route path="/learn" render={() =>(
           <TutorSearch
             user_data={this.state.user_data}
+            updateState={this.updateState}
           />
         )}/>
         <Route path="/volunteer" render={() =>(

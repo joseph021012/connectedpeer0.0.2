@@ -69,7 +69,10 @@ const api = {
   getTutorResults(obj) {
     return new Promise((resolve, reject) => {
       axios.post(`${baseAPI}/getTutors`, obj)
-        .then(response => resolve(response.data))
+        .then(response => {
+          console.log(response)
+          resolve(response.data)
+        })
         .catch(err => {
           reject(err);
         });
