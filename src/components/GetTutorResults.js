@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import api from '../api'
 
 export default function GetTutorResults(query, pageNumber) {
@@ -6,6 +6,10 @@ export default function GetTutorResults(query, pageNumber) {
   const [error, setError] = useState(false)
   const [tutors, setTutors] = useState([])
   const [hasMore, setHasMore] = useState(false)
+
+  useEffect(() => {
+    setTutors([])
+  }, [query])
 
   useEffect(() => {
     setLoading(true)

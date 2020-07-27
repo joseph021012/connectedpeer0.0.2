@@ -37,7 +37,10 @@ async function getTutors(req, res) {
     var t = 0;
 
     while(tutorIDs.length < 16){
-      if (i === req.body.q.time.length) res.json({tutorIDs: tutorIDs, hasMore: false});
+      if (i === req.body.q.time.length){
+        res.json({tutorIDs: tutorIDs, hasMore: false});
+        break;
+      };
 
       let tutorTime = await TutorTimes.findOne({ time: req.body.q.time[i] });
 
