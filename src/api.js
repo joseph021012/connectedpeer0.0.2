@@ -66,6 +66,15 @@ const api = {
       });
     });
   },
+  getTutorResults(obj) {
+    return new Promise((resolve, reject) => {
+      axios.post(`${baseAPI}/getTutors`, obj)
+        .then(response => resolve(response.data))
+        .catch(err => {
+          reject(err);
+        });
+    });
+  },
 };
 
 export default api;

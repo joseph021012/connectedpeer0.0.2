@@ -40,10 +40,17 @@ router.post('/tutorPost', async (req, res) => {
   TutorService.post(req, res);
 });
 
+// returns tutors query result
+router.post('/getTutors', async (req, res) => {
+  TutorService.getTutors(req, res);
+});
+
+// makes appointment
 router.post('/makeAppointment', async (req, res) => {
   AppointmentService.make(req, res);
 })
 
+// cancels appointment
 router.post('/cancelAppointment', async (req, res) => {
   AppointmentService.cancel(req, res);
 })

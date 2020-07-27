@@ -78,7 +78,6 @@ class UpdateUser extends Component {
     }
 
     onChangeGrade(e,v) {
-    console.log(v)
         this.setState({
             grade: v.i,
             openSuccess: false,
@@ -166,7 +165,7 @@ class UpdateUser extends Component {
         return (
             <div>
                 <div className="row">
-                    <div className="col s12 m6 offset-m3 l6 offset-l3">
+                    <div className="col s12 xl6 offset-xl3">
                         <div className="card-panel grey lighten-5">
                             <div className="row">
                                 <div className="col s3 xl1">
@@ -174,7 +173,8 @@ class UpdateUser extends Component {
                                 </div>
                                 <div className="col s11">
                                     <h6 className="primary-color">{this.state.displayName}</h6>
-                                    {()=>{if(this.state.grade > 0)return<div className="primary-color"><span className="black-text">Grade: </span>{GradeList[GradeList.findIndex((item)=>{return item.i === this.state.grade})].grade}</div>}}
+                                    {(this.state.grade > 0)?<div className="primary-color"><span className="black-text">Grade: </span>{GradeList[GradeList.findIndex((item)=>{return item.i === this.state.grade})].grade}</div>:null}
+                                    <div className="primary-color"><span className="black-text">Hours Volunteered: </span>{this.props.user_data.hours}</div>
                                     {this.state.subjects.map((v,i,ar) => {
                                         if (ar.length === 0) return null
                                         else if (i === 0) return <span>Subjects {this.state.firstName} can tutor: <a className="waves-effect waves-light" href={"#"+v} onClick={this.onChangeSubject}>{v+" "}<i className="tiny material-icons">clear</i></a></span>
@@ -196,7 +196,7 @@ class UpdateUser extends Component {
                                                 <div className="divider"></div>
                                                 <h6>Tutor Availability:</h6>
                                                 <h6 className="primary-color">{t.format("dddd MMMM Do, YYYY")}</h6>
-                                                <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
+                                                <span><a className="waves-effect waves-cyan btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
                                             </span>
                                         )
                                     } else {
@@ -206,10 +206,10 @@ class UpdateUser extends Component {
                                                 <span>
                                                     <div className="divider"></div>
                                                     <h6 className="primary-color">{t.format("dddd MMMM Do, YYYY")}</h6>
-                                                    <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
+                                                    <span><a className="waves-effect waves-cyan btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
                                                 </span>
                                             )
-                                        } else return <span><a className="waves-effect waves-teal btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
+                                        } else return <span><a className="waves-effect waves-cyan btn-flat btn-small" href={"#"+v} onClick={this.onChangeTutorAvailability}>{t.format("h:mm A ")}<i className="tiny material-icons">clear</i></a></span>
                                     }
                                 })}
                             </div>
@@ -217,7 +217,7 @@ class UpdateUser extends Component {
                     </div>
                 </div>
                 <div className="row">
-                    <div className="col s12 m6 offset-m3 l6 offset-l3">
+                    <div className="col s12 xl6 offset-xl3">
                         <div className="row">
                             <form className="col s12" onSubmit={this.onSubmit} id="User_Update_Form">
                                 <div className="row">

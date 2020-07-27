@@ -7,10 +7,10 @@ import api from '../api';
 
 import Navbar from "./layout/Navbar"
 import Dashboard from './Dashboard';
-import UpdateUser from './UpdateUser';
 import PostTutor from './PostTutor';
 import UserInfoWithRouter from './UserInfo';
 import ShowAppointments from './ShowAppointments';
+import TutorSearch from './TutorSearch';
 
 class Home extends Component {
   constructor() {
@@ -50,10 +50,11 @@ class Home extends Component {
         <Route path="/user/:userId" render = {() =>(
           <UserInfoWithRouter
             user_data={this.state.user_data}
+            updateState={this.updateState}
           />
         )}/>
-        <Route exact path="/user/update" render={() =>(
-          <UpdateUser
+        <Route path="/learn" render={() =>(
+          <TutorSearch
             user_data={this.state.user_data}
           />
         )}/>
@@ -64,7 +65,7 @@ class Home extends Component {
         )}/>
         <Route path="/appointments" render={() =>(
           <div className="row">
-            <div className="col s12 m8 offset-m2">
+            <div className="col s12 xl8 offset-xl2">
               <ShowAppointments
                 user_data={this.state.user_data}
                 updateState={this.updateState}

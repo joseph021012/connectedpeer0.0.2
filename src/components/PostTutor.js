@@ -134,7 +134,7 @@ class PostTutor extends Component {
         }
         return (
             <div className="row">
-                <div className="col s12 m6 offset-m3 l6 offset-l3">
+                <div className="col s12 xl6 offset-xl3">
                     <div className="row">
                         <form className="col s12" onSubmit={this.onSubmit} id="Post_Tutor_Form">
                             <div className="row">
@@ -215,7 +215,7 @@ class PostTutor extends Component {
                                     />
                                 </div>
                             </div>
-                            <input type="submit" value="Post" className="waves-effect waves-light btn tertiary-color-background"/>
+                            <input type="submit" value="Post" className="waves-effect waves-light btn teal"/>
                         </form>
                     </div>
                 </div>

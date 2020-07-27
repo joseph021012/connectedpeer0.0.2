@@ -25,25 +25,26 @@ class Dashboard extends Component {
         return (
             <div>
                 <div className="row">
-                    <div className="col s12 m6 offset-m3 l6 offset-l3">
+                    <div className="col s12 xl6 offset-xl3">
                         <h4 className="primary-color">Welcome {this.props.user_data.displayName}</h4>
                         <div>You have volunteered for: {this.props.user_data.hours} hours</div>
                         <div>Current Goal: {goal} hours</div>
                         <div className="progress">    
-                            <div className="determinate cyan" style={{width: this.props.user_data.hours/goal*100 + "%"}}></div>
+                            <div className="determinate teal" style={{width: this.props.user_data.hours/goal*100 + "%"}}></div>
                         </div>
                     </div>
                 </div>
                 <div className="row">
-                    <div className="col s12 l3 offset-l3">
+                    <div className="col s12 xl3 offset-xl3">
                         <ShowAppointments user_data={this.props.user_data} updateState={this.props.updateState}/>
                     </div>
-                    <div className="col s12 l3">
+                    <div className="col s12 xl3">
+                        <h5>Get started:</h5>
                         <div className="card-panel flex-container">
-                            <h5 className="blue-text space-between">Learn as a peer student! <a class="waves-effect waves-light btn-large blue" href="/learn">Go</a></h5>
+                            <h5 className="cyan-text space-between">Learn as a peer student<a class="waves-effect waves-light btn-large cyan" href="/learn"><i class="material-icons">trending_up</i></a></h5>
                         </div>
                         <div className="card-panel flex-container">
-                            <h5 className="cyan-text space-between">Volunteer as a peer tutor! <a class="waves-effect waves-light btn-large cyan" href="/volunteer">Go</a></h5>
+                            <h5 className="teal-text space-between">Volunteer as a peer tutor<a class="waves-effect waves-light btn-large teal" href="/volunteer"><i class="material-icons">trending_up</i></a></h5>
                         </div>
                     </div>
                 </div>
@@ -53,4 +54,3 @@ class Dashboard extends Component {
 };
 
 export default Dashboard;
-

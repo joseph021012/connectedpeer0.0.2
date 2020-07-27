@@ -1,4 +1,5 @@
 const TutorTimes = require('./models/TutorTimes')
+const User = require('./models/User')
 
 async function post(req, res) {
   try{
@@ -21,6 +22,65 @@ async function post(req, res) {
           tutors: [req.user._id],
         });
         tutorTime.save();
+      }
+    }
+  } catch (err) {
+    console.error(err)
+    res.status(500).send(err);
+  }
+}
+
+async function getTutors(req, res) {
+  try{
+    console.log(req.body)
+    var tutorIDs = []
+    var i = 0;
+    var t = 0;
+
+    while(tutorIDs.length < 16){
+      if (i === req.body.q.time.length) res.json({tutorIDs: tutorIDs, hasMore: false});
+
+      let tutorTime = await TutorTimes.findOne({ time: req.body.q.time[i] });
+
+      if (tutorTime) {
+        if (req.body.page*16 >= t + tutorTime.tutors.length){
+          i++;
+          t = t + tutorTime.tutors.length;
+          continue;
+        } else{
+          tutors=tutorTime.tutors;
+          for(var j = req.body.page*16-t; j < tutorTime.tutors.length; j++){
+            User.findById(tutorTime.tutors[j], (err, tutor) => {
+              if (err) {
+                tutors.splice(tutors.indexOf(tutorTime.tutors[j]),1);
+              } else {
+                if (!tutor.tutorAvailability.indexOf(req.body.q.time[i])) {
+                  tutors.splice(tutors.indexOf(tutorTime.tutors[j]),1);
+                } else {
+                  var subjectsFilterMet = true;
+                  for (subject in req.body.q.subjects){
+                    if (!tutor.subjects.indexOf(subject)){
+                      subjectsFilterMet = false;
+                      break;
+                    }
+                  }
+                  if (subjectsFilterMet && !tutor.appointments.flat().indexOf(req.body.q.time[i]-1800000) && !tutor.appointments.flat().indexOf(req.body.q.time[i]) && !tutor.appointments.flat().indexOf(req.body.q.time[i]+1800000)){
+                    tutorIDs.push(tutor._id);
+                    if (tutorIDs.length === 16) res.json({tutorIDs: tutorIDs, hasMore: true});
+                  }
+                }
+              }
+          })
+        }
+        i++;
+        t = t + tutorTime.tutors.length;
+        if (tutors.length < tutorTime.tutors.length){
+          tutorTime.tutors = tutors;
+          tutorTime.save()
+        }
+      }
+    } else {
+        i++;
       }
     }
   } catch (err) {
@@ -69,4 +129,4 @@ const SubjectList = [
     "AP Computer Science A",
 ]
 
-module.exports = { post };
+module.exports = { post, getTutors };
