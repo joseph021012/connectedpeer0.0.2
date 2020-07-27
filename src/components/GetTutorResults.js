@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import api from '../api'
 
 export default function GetTutorResults(query, pageNumber) {
