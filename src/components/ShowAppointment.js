@@ -1,27 +1,24 @@
 import React, { Component } from 'react';
 import api from '../api';
 import moment from 'moment';
-import CancelAppointment from './CancelAppointment';
 
 class ShowAppointment extends Component {
     constructor(props) {
         super(props);
 
         this.state = {
-            appointment: [],
             user_data: {},
             tutor: null,
         }
     }
 
     async componentDidMount(){
-        await this.setState({appointment: this.props.appointment});
-        if (this.state.appointment[1] === await this.props.user_data._id){
-            api.getUserWithId(this.state.appointment[2]).then(json => {
+        if (await this.props.appointment[1] === await this.props.user_data._id){
+            api.getUserWithId(this.props.appointment[2]).then(json => {
                 this.setState({user_data: json, tutor: false})
             });
         } else{
-            api.getUserWithId(this.state.appointment[1]).then(json => {
+            api.getUserWithId(this.props.appointment[1]).then(json => {
                 this.setState({user_data: json, tutor: true})
             });
         }
@@ -49,7 +46,7 @@ class ShowAppointment extends Component {
             <div className={this.state.tutor?"card-panel teal":"card-panel cyan"}>
                 <div className="row">
                     <div className="col s12 xl6">
-                        <h5 className="white-text"><strong>Appointment with {this.state.user_data.displayName}</strong></h5>
+                        <a href={"/user/"+this.state.user_data._id}><h5 className="white-text"><strong>Appointment with {this.state.user_data.displayName}</strong></h5></a>
                         <h6 className="white-text">{moment(this.props.appointment[0]).local().format("h:mm A, dddd MMMM Do, YYYY")}</h6>
                     </div>
                     <div className="col s12 xl6">
@@ -63,14 +60,13 @@ class ShowAppointment extends Component {
                         <div className="divider"/>
                         <a class={this.state.tutor?"waves-effect btn white teal-text":"waves-effect btn white cyan-text"} style={{margin: "0.5em"}} href="#send">Chat<i class="material-icons right">chat</i></a>
                         {" "}
-                        <a class={this.state.tutor?"waves-effect btn white teal-text":"waves-effect btn white cyan-text"} style={{margin: "0.5em"}} href="#join">Join Google Meet<i class="material-icons right">videocam</i></a>
+                        <a class={this.state.tutor?"waves-effect btn white teal-text":"waves-effect btn white cyan-text"} style={{margin: "0.5em"}} target="_blank" rel="noopener noreferrer" href={this.props.appointment[4]}>Join Google Meet<i class="material-icons right">videocam</i></a>
                         {" "}
-                        <a class={this.state.tutor?"waves-effect btn white teal-text":"waves-effect btn white cyan-text"} style={{margin: "0.5em"}} href="#join">Open Jamboard<i class="material-icons right">create</i></a>
+                        <a class={this.state.tutor?"waves-effect btn white teal-text":"waves-effect btn white cyan-text"} style={{margin: "0.5em"}} target="_blank" rel="noopener noreferrer" href={'https://jamboard.google.com/d/'+this.props.appointment[5]}>Open Jamboard<i class="material-icons right">create</i></a>
                         {" "}
-                        <a class={this.state.tutor?"waves-effect btn teal white-text":"waves-effect btn cyan white-text modal-trigger"} style={{margin: "0.5em"}} href="#cancelAppointmentModal">Cancel <i class="material-icons right">delete_forever</i></a>
+                        <a class={this.state.tutor?"waves-effect btn teal white-text modal-trigger":"waves-effect btn cyan white-text modal-trigger"} style={{margin: "0.5em"}} href="#cancelAppointmentModal" onClick={()=>this.props.updateChosenAppointment(this.props.appointment, this.state.user_data)}>Cancel <i class="material-icons right">delete_forever</i></a>
                     </div>
                 </div>
-                <CancelAppointment user_data={this.state.user_data} appointment={this.state.appointment} updateState={this.props.updateState}/>
             </div>
         );
     }

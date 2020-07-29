@@ -7,7 +7,7 @@ function get(req, res) {
       var userTA = req.user.tutorAvailability
       while(true){
         if(userTA.length===0) break;
-        if(userTA[0]< new Date().getTime()) userTA.shift();
+        if(userTA[0] < new Date().getTime() + 86400000) userTA.shift();
         else break;
       }
       var userA = req.user.appointments
@@ -70,7 +70,7 @@ function getWithID(req, res) {
         var userTA = user.tutorAvailability
         while(true){
           if(userTA.length===0) break;
-          if(userTA[0]< new Date().getTime()) userTA.shift();
+          if(userTA[0] < new Date().getTime() + 86400000) userTA.shift();
           else break;
         }
         var userA = user.appointments
@@ -93,7 +93,6 @@ function getWithID(req, res) {
         }
         var user_data = {
           _id: user._id,
-          email: user.email,
           displayName: user.displayName,
           firstName: user.firstName,
           lastName: user.lastName,

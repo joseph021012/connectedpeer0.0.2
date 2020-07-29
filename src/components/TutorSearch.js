@@ -38,6 +38,7 @@ class TutorSearch extends Component {
         this.setState({
             availableStart: e,
             openErrTime:false,
+            openErrTime1:false,
             openErrSubjects: false
         });
     }
@@ -46,13 +47,14 @@ class TutorSearch extends Component {
         this.setState({
             availableEnd: e,
             openErrTime:false,
+            openErrTime1:false,
             openErrSubjects: false
         });
     }
 
     onChangeSubjects(e, v) {
-        if (v.length>5) this.setState({subjects: v, openErrTime:false, openErrSubjects: true});
-        else this.setState({subjects: v, openErrTime:false, openErrSubjects: false});
+        if (v.length>5) this.setState({subjects: v, openErrTime:false, openErrTime1:false, openErrSubjects: true});
+        else this.setState({subjects: v, openErrTime:false, openErrTime1:false, openErrSubjects: false});
     }
 
     async onSubmit(e) {
@@ -165,7 +167,7 @@ class TutorSearch extends Component {
                                         multiple
                                         id="subjects"
                                         size="small"
-                                        options={SubjectList}
+                                        options={SubjectList.filter((v)=>this.props.user_data.subjects.indexOf(v)<0)}
                                         getOptionLabel={(option) => option}
                                         filterSelectedOptions
                                         onChange={this.onChangeSubjects}
@@ -189,7 +191,7 @@ class TutorSearch extends Component {
                         Your search time range must be atleast 30 minutes
                     </MuiAlert>
                 </Snackbar>
-                <Snackbar open={this.state.openErrTime} autoHideDuration={6000} onClose={this.handleClose}>
+                <Snackbar open={this.state.openErrTime1} autoHideDuration={6000} onClose={this.handleClose}>
                     <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="error">
                         Your search time must be atleast 24 hours ahead
                     </MuiAlert>

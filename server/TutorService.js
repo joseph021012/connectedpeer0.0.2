@@ -37,10 +37,7 @@ async function getTutors(req, res) {
     var t = 0;
 
     while(tutorIDs.length < 16){
-      if (i === req.body.q.time.length){
-        res.json({tutorIDs: tutorIDs, hasMore: false});
-        break;
-      };
+      if (i === req.body.q.time.length){ return res.json({tutorIDs: tutorIDs, hasMore: false}) };
 
       let tutorTime = await TutorTimes.findOne({ time: req.body.q.time[i] });
 
@@ -61,14 +58,16 @@ async function getTutors(req, res) {
                 } else {
                   var subjectsFilterMet = true;
                   for (var k = 0; k < req.body.q.subjects.length; k++){
-                    if (!tutor.subjects.indexOf(req.body.q.subjects[k])){
+                    if (tutor.subjects.indexOf(req.body.q.subjects[k])<0){
                       subjectsFilterMet = false;
                       break;
                     }
                   }
                   if (subjectsFilterMet && tutor.appointments.flat().indexOf(req.body.q.time[i]-1800000) && tutor.appointments.flat().indexOf(req.body.q.time[i]) && tutor.appointments.flat().indexOf(req.body.q.time[i]+1800000)){
                     tutorIDs.push(tutor._id);
-                    if (tutorIDs.length === 16) res.json({tutorIDs: tutorIDs, hasMore: true});
+                    if (tutorIDs.length === 16) {
+                      return res.json({tutorIDs: tutorIDs, hasMore: true});
+                    };
                   }
                 }
               }

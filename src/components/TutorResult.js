@@ -64,12 +64,9 @@ class TutorResult extends Component {
                         </div>
                     </div>
                     <div className="row">
-                        {this.state.tutorAvailability.filter((v)=>{return !(this.state.user_data.appointments.flat().indexOf(v)>=0 || this.state.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.state.user_data.appointments.flat().indexOf(v+1800000)>=0 || this.props.user_data.appointments.flat().indexOf(v)>=0 || this.props.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.props.user_data.appointments.flat().indexOf(v+1800000)>=0)}).map((v,i,ar) => {
+                        {this.state.tutorAvailability.filter((v)=>{return !(v<this.props.time[0] || v>this.props.time[this.props.time.length-1]) && !(this.state.user_data.appointments.flat().indexOf(v)>=0 || this.state.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.state.user_data.appointments.flat().indexOf(v+1800000)>=0 || this.props.user_data.appointments.flat().indexOf(v)>=0 || this.props.user_data.appointments.flat().indexOf(v-1800000)>=0 || this.props.user_data.appointments.flat().indexOf(v+1800000)>=0)}).map((v,i,ar) => {
                             if (ar.length === 0 || this.state.subjects.length === 0) return null;
                             var t = moment(v).local()
-                            var qt0 = moment(this.props.time[0]).local()
-                            var qt1 = moment(this.props.time[this.props.time.length-1]).local()
-                            if(t.format("d") !== qt0.format("d") && t.format("d") !== qt1.format("d")) return null;
                             if (i === 0) {
                                 return(
                                     <span>

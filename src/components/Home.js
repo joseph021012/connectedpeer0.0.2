@@ -11,6 +11,7 @@ import PostTutor from './PostTutor';
 import UserInfoWithRouter from './UserInfo';
 import ShowAppointments from './ShowAppointments';
 import TutorSearch from './TutorSearch';
+import Tutorial from './Tutorial';
 
 class Home extends Component {
   constructor() {
@@ -21,7 +22,6 @@ class Home extends Component {
     this.state = {
       logged_in: true,
       user_data: {},
-      userId: null,
     };
   }
 
@@ -45,6 +45,11 @@ class Home extends Component {
           <Dashboard
             user_data={this.state.user_data}
             updateState={this.updateState}
+          />
+        )} />
+        <Route path="/tutorial" render={() =>(
+          <Tutorial
+            user_data={this.state.user_data}
           />
         )} />
         <Route path="/user/:userId" render = {() =>(

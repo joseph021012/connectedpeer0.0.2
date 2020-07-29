@@ -27,6 +27,7 @@ class UserInfo extends Component {
 
     render(){
         if (this.state.userId === "update") return <UpdateUser user_data={this.props.user_data}/>;
+        if (this.state.user_data.user_dne) window.location.href = "/user/update";
         if (!this.state.user_data._id || !this.props.user_data._id){
             return(
                 <div className="center">
@@ -45,7 +46,6 @@ class UserInfo extends Component {
             )
         }
         if (this.state.userId === this.props.user_data._id) return <UpdateUser user_data={this.props.user_data}/>;
-        if (this.state.user_data.user_dne) window.location.href = "/user";
         return (
             <div>
                 <div className="row">

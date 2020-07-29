@@ -4,7 +4,7 @@ const router = express.Router()
 
 // @desc    Auth with Google
 // @route   GET /auth/google
-router.get('/google', passport.authenticate('google', { scope: ['profile', 'email', 'https://www.googleapis.com/auth/calendar', 'https://www.googleapis.com/auth/drive'] }))
+router.get('/google', passport.authenticate('google', { access_type: 'offline', scope: ['profile', 'email', 'https://www.googleapis.com/auth/calendar'] }))
 
 // @desc    Google auth callback
 // @route   GET /auth/google/callback
@@ -12,7 +12,7 @@ router.get(
   '/google/callback',
   passport.authenticate('google', { failureRedirect: 'http://localhost:3000' }),
   (req, res) => {
-    res.redirect('http://localhost:3000/')
+    res.redirect('http://localhost:3000')
   }
 )
 

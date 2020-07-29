@@ -14,6 +14,8 @@ class MakeAppointment extends Component {
         this.state = {
             openSuccess: false,
             openErr: false,
+            openErrWait: false,
+            waiting: false,
         }
     }
 
@@ -23,12 +25,15 @@ class MakeAppointment extends Component {
 
     async onSubmit(e) {
         e.preventDefault();
-        
-        const newAppointment = {appointment:[this.props.appointment_time, this.props.user_data._id, this.props.tutor_data._id, null, null, false, false]};
 
+        if (this.state.waiting) return this.setState({openErrWait: true});
+        
+        const newAppointment = {appointment:[this.props.appointment_time, this.props.user_data._id, this.props.tutor_data._id, null, null, null, false]};
+
+        this.setState({waiting: true});
         await api.makeAppointment(newAppointment).then(json => {
-            if (json.success) this.setState({openSuccess: true});
-            else this.setState({openErr: true});
+            if (json.success) this.setState({openSuccess: true, openErrWait: false, waiting: false});
+            else this.setState({openErr: true, openErrWait: false, waiting: false});
         })
         this.props.updateState();
     }
@@ -79,11 +84,17 @@ class MakeAppointment extends Component {
                         Appointment could not be made
                     </MuiAlert>
                 </Snackbar>
+                <Snackbar open={this.state.openErrWait} autoHideDuration={6000} onClose={this.handleClose}>
+                    <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="error">
+                        Please wait before requesting another appointment
+                    </MuiAlert>
+                </Snackbar>
                 <Snackbar open={this.state.openSuccess} autoHideDuration={6000} onClose={this.handleClose}>
                     <MuiAlert elevation={6} variant="filled" onClose={this.handleClose} severity="success">
                         Appointment with {this.props.tutor_data.firstName} made!
                     </MuiAlert>
                 </Snackbar>
+                {(this.state.waiting)?<div className="center"><div className="preloader-wrapper big active"><div className="spinner-layer spinner-blue-only"><div className="circle-clipper left"><div className="circle"></div></div><div className="gap-patch"><div className="circle"></div></div><div className="circle-clipper right"><div className="circle"></div></div></div></div></div>:null}
             </span>
         )
     }

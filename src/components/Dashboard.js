@@ -20,8 +20,8 @@ class Dashboard extends Component {
                 </div>
             )
         }
-        if (this.props.user_data.grade === 0) window.location.href = "/user/update";
-        var goal = 10 ** Math.ceil(Math.log10(this.props.user_data.hours+1))
+        if (this.props.user_data.grade === 0) window.location.href = "/tutorial";
+        var goal = Math.ceil((.25 * 10 ** Math.ceil(Math.log10(this.props.user_data.hours+1)))*Math.ceil((this.props.user_data.hours+1)/(.25 * 10 ** Math.ceil(Math.log10(this.props.user_data.hours+1)))))
         return (
             <div>
                 <div className="row">

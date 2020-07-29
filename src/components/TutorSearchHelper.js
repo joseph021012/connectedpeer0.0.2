@@ -5,8 +5,6 @@ import TutorResult from './TutorResult'
 export default function TutorSearchHelper(props) {
     const [pageNumber, setPageNumber] = useState(0)
 
-    console.log(props)
-
     const {
         tutors,
         hasMore,
@@ -27,7 +25,7 @@ export default function TutorSearchHelper(props) {
 
     return (
         <>
-        {tutors.map((tutor, index) => {
+        {tutors.filter((v)=>v!==props.user_data._id).map((tutor, index) => {
             if (tutors.length === index + 1) {
                 return <div ref={lastTutorElementRef}><TutorResult tutor={tutor} time={props.query.time} user_data={props.user_data} updateState={props.updateState}/></div>
             } else {
